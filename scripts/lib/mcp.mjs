@@ -121,6 +121,9 @@ export function summarizeServer(id, server) {
     args,
     pkg: command ? parsePackageSpec(command, args) : null,
     url: typeof s.url === "string" ? s.url : null,
+    // The built-in provider whose sign-in the server uses (`auth.provider`).
+    authProvider:
+      s.auth && typeof s.auth === "object" && typeof s.auth.provider === "string" ? s.auth.provider : null,
     env,
     envKeys: Object.keys(env),
     headers,

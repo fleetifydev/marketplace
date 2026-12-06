@@ -631,14 +631,35 @@ function checkAuth(server, at, fail) {
 }
 
 /**
- * Compare two strict semver versions by X.Y.Z (prerelease and build ignored):
- * negative when `a` is older than `b`, 0 when equal, positive when newer.
+ * Compare two strict semver versions by SemVer precedence: negative when `a`
+ * is older than `b`, 0 when equal, positive when newer. A prerelease sorts
+ * below its release (`0.5.0-rc.1` < `0.5.0`); build metadata is ignored.
  */
 export function compareSemver(a, b) {
-  const parts = (v) => v.split(/[-+]/)[0].split(".").map(Number);
-  const [pa, pb] = [parts(a), parts(b)];
+  const split = (v) => {
+    const noBuild = v.split("+")[0];
+    const dash = noBuild.indexOf("-");
+    const core = (dash === -1 ? noBuild : noBuild.slice(0, dash)).split(".").map(Number);
+    const pre = dash === -1 ? [] : noBuild.slice(dash + 1).split(".");
+    return { core, pre };
+  };
+  const [pa, pb] = [split(a), split(b)];
   for (let i = 0; i < 3; i += 1) {
-    if (pa[i] !== pb[i]) return pa[i] - pb[i];
+    if (pa.core[i] !== pb.core[i]) return pa.core[i] - pb.core[i];
+  }
+  if (pa.pre.length === 0 || pb.pre.length === 0) return pb.pre.length - pa.pre.length;
+  for (let i = 0; i < Math.max(pa.pre.length, pb.pre.length); i += 1) {
+    const x = pa.pre[i];
+    const y = pb.pre[i];
+    if (x === undefined) return -1;
+    if (y === undefined) return 1;
+    if (x === y) continue;
+    const xn = /^\d+$/.test(x);
+    const yn = /^\d+$/.test(y);
+    if (xn && yn) return Number(x) - Number(y);
+    if (xn) return -1;
+    if (yn) return 1;
+    return x < y ? -1 : 1;
   }
   return 0;
 }

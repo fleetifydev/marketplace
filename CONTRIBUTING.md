@@ -116,7 +116,7 @@ git switch -c feat/my-plugin
 ## Check your change locally
 
 ```bash
-node scripts/build-marketplace.mjs               # validate every plugin, regenerate marketplace.json
+node scripts/build-marketplace.mjs               # validate every plugin, regenerate marketplace.json + marketplace.v2.json
 git fetch upstream
 node scripts/check-bump.mjs upstream/main        # changed plugins bumped version + CHANGELOG
 node scripts/security-report.mjs upstream/main   # preview the summary reviewers will see
@@ -126,8 +126,9 @@ node --test "scripts/test/*.test.mjs"            # only if you changed scripts/
 - **Validation output.** `build-marketplace.mjs` lists every problem with the
   file, what is wrong, how to fix it, and a link to the matching section of the
   plugin reference. Warnings don't fail the build, but please address them.
-- **`marketplace.json` is generated.** Never edit it by hand. Commit the
-  regenerated file together with your plugin changes.
+- **`marketplace.json` and `marketplace.v2.json` are generated.** Never edit
+  them by hand. Commit both regenerated files together with your plugin
+  changes.
 
 ## Test in Fleet (optional, recommended)
 
@@ -160,7 +161,8 @@ To try your plugin end to end:
 ## Review process
 
 1. **CI (`validate`)** runs the plugin validator, checks that
-   `marketplace.json` is in sync, checks version bumps and CHANGELOG entries,
+   `marketplace.json` and `marketplace.v2.json` are in sync, checks version
+   bumps and CHANGELOG entries,
    and runs the tooling tests. It must be green. Problems appear inline on your
    diff.
 2. **Security summary.** A bot comment lists exactly what your change does on
@@ -180,17 +182,17 @@ To try your plugin end to end:
 4. **Merge.** Pull requests are squash-merged, and plugins update in Fleet once
    the change is on `main`.
 
-## Resolving marketplace.json conflicts
+## Resolving catalog conflicts
 
 Two open pull requests that both touch plugins will both change
-`marketplace.json`. If yours conflicts, don't resolve it by hand. Regenerate it
-instead:
+`marketplace.json` and `marketplace.v2.json`. If yours conflicts, don't
+resolve them by hand. Regenerate them instead:
 
 ```bash
 git fetch upstream
 git merge upstream/main
-node scripts/build-marketplace.mjs   # rewrites marketplace.json from the manifests
-git add marketplace.json
+node scripts/build-marketplace.mjs   # rewrites both catalogs from the manifests
+git add marketplace.json marketplace.v2.json
 git commit
 ```
 
