@@ -67,14 +67,50 @@ export const ALLOWED_TAGS = Object.freeze(["productivity", "infrastructure", "da
 export const ALLOWED_STDIO_COMMANDS = Object.freeze(["npx", "uvx"]);
 
 /** MCP transports the marketplace accepts. */
-export const ALLOWED_TRANSPORTS = Object.freeze(["stdio", "http"]);
+export const ALLOWED_TRANSPORTS = Object.freeze(["stdio", "http", "sse"]);
 
 /**
  * Keys an MCP server entry may contain. Fleet forwards every key of a server
  * entry to the agents unchanged, so anything else could smuggle in behaviour
  * (e.g. a header helper that runs a command).
  */
-export const MCP_SERVER_KEYS = Object.freeze(["type", "command", "args", "env", "url", "headers"]);
+export const MCP_SERVER_KEYS = Object.freeze([
+  "type",
+  "command",
+  "args",
+  "env",
+  "url",
+  "headers",
+  "auth",
+  "description",
+]);
+
+/**
+ * Keys Fleet itself reads and never passes to the agents. Fleet versions
+ * before {@link V2_MIN_FLEETIFY_VERSION} don't know them (they would pass
+ * them on), so a plugin that uses one must require that version.
+ */
+export const V2_SERVER_KEYS = Object.freeze(["auth", "description"]);
+
+/**
+ * The first Fleet version that understands the v2 server keys: a remote
+ * server signed in through a built-in provider (`auth`), and `description`.
+ * Plugins that require it are listed only in `marketplace.v2.json`, which
+ * that version reads; older versions keep reading `marketplace.json`.
+ */
+export const V2_MIN_FLEETIFY_VERSION = "0.5.0";
+
+/**
+ * Built-in auth providers a remote server may sign in through, with the
+ * hosts each one's sign-in may be sent to. Fleet holds the sign-in (one per
+ * provider, made in Settings → Integrations); a plugin only names the
+ * provider and never brings an OAuth client or endpoints of its own.
+ */
+export const AUTH_PROVIDERS = Object.freeze({
+  google: (host) => host.endsWith(".googleapis.com"),
+  asana: (host) => host === "mcp.asana.com",
+  slack: (host) => host === "mcp.slack.com",
+});
 
 /**
  * `${env:VAR}` placeholders a plugin may use. Anything else could send the

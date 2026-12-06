@@ -159,11 +159,26 @@ A vendor-hosted remote server:
 }
 ```
 
+A server signed in through a built-in provider (needs Fleet 0.5.0):
+
+```json
+{
+  "mcpServers": {
+    "my-plugin": {
+      "type": "http",
+      "url": "https://gmailmcp.googleapis.com/mcp/v1",
+      "auth": { "provider": "google" },
+      "description": "Gmail, through the user's Google connection"
+    }
+  }
+}
+```
+
 Rules:
 
 - **Server ids** must be the plugin's `name`, or start with `<name>-`. All
   plugins' servers share one registry on the user's machine.
-- **`type`** is `stdio` or `http`.
+- **`type`** is `stdio`, `http` (Streamable HTTP) or `sse` (the older HTTP+SSE transport; prefer `http`).
 - **`stdio` servers launch with `npx` (npm) or `uvx` (PyPI),** and `args` must
   start with the package:
   - `npx`: `["-y", "<package>[@version]", …server args]`. `-y`/`--yes` is the
@@ -173,12 +188,35 @@ Rules:
   The package must be a plain npm or PyPI name. Git URLs, tarballs, local
   paths, aliases and custom registries are rejected, as are shell commands,
   `curl`, `docker` and local binaries.
-- **`http` servers** need an `https://` `url`. Only the vendor's own endpoint
-  for its own service is accepted (see the acceptance criteria in
+- **`http` and `sse` servers** need an `https://` `url`. Only the vendor's own
+  endpoint for its own service is accepted (see the acceptance criteria in
   [CONTRIBUTING.md](../CONTRIBUTING.md#what-we-accept)).
-- **Allowed keys** are `type`, `command`, `args`, `env`, `url` and `headers`,
-  and any other key is an error, because Fleet passes every key through to the
-  agents. `env` and `headers` are objects of strings.
+- **Allowed keys** are `type`, `command`, `args`, `env`, `url`, `headers`,
+  `auth` and `description`, and any other key is an error. `env` and
+  `headers` are objects of strings.
+- **`auth`** (remote `http` servers only) signs the server in through one of
+  Fleet's built-in providers instead of the vendor's own OAuth or a secret:
+  `{ "provider": "google" }`, `"asana"` or `"slack"`. The user connects the
+  provider once in Settings → Integrations, and every server that names it
+  uses that sign-in. The `url` must be the provider's own host
+  (`*.googleapis.com`, `mcp.asana.com`, `mcp.slack.com`). A plugin never
+  brings an OAuth client, endpoints or an `oauth` block of its own.
+- **`description`** is a line about the server, at most 200 characters.
+
+### Fleet versions and the two catalogs
+
+`auth` and `description` are read by Fleet and never passed to the agents,
+which Fleet does from **0.5.0** on. A plugin that uses either must set
+`"min_fleetify_version": "0.5.0"` (or later), and CI says so if it doesn't.
+
+`node scripts/build-marketplace.mjs` writes two catalogs:
+
+- `marketplace.v2.json`: every plugin. Fleet 0.5.0 and later read it first.
+- `marketplace.json`: only the plugins older Fleet versions can install (no
+  `min_fleetify_version` of 0.5.0 or later), so a plugin that needs the new
+  keys never reaches an app that would pass them to its agents.
+
+Commit both; CI checks that both are in sync.
 - **Placeholders:**
   - `${secret:KEY}` is replaced with a secret the user enters at install. See
     [Secrets](#secrets).
