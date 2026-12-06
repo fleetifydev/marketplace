@@ -75,21 +75,26 @@ export function fetchPartner(partner) {
       timeout: 120_000,
       env: { ...process.env, GIT_TERMINAL_PROMPT: "0" },
     });
-  fs.mkdirSync(clone);
-  git("init", "--quiet");
-  git("remote", "add", "origin", partner.repo);
-  git("fetch", "--quiet", "--depth", "1", "origin", partner.sha);
-  git("checkout", "--quiet", "--detach", "FETCH_HEAD");
-  const src = path.join(clone, partner.path);
-  if (!fs.existsSync(src) || !fs.statSync(src).isDirectory()) {
+  try {
+    fs.mkdirSync(clone);
+    git("init", "--quiet");
+    git("remote", "add", "origin", partner.repo);
+    git("fetch", "--quiet", "--depth", "1", "origin", partner.sha);
+    git("checkout", "--quiet", "--detach", "FETCH_HEAD");
+    const src = path.join(clone, partner.path);
+    if (!fs.existsSync(src) || !fs.statSync(src).isDirectory()) {
+      throw new Error(`"${partner.path || "."}" is not a folder at ${partner.sha}`);
+    }
+    fs.cpSync(src, path.join(tmp, partner.name), {
+      recursive: true,
+      verbatimSymlinks: true,
+      filter: (p) => path.basename(p) !== ".git",
+    });
+    fs.rmSync(clone, { recursive: true, force: true });
+  } catch (e) {
+    // The caller never gets `tmp` when this throws: clean it up here.
     fs.rmSync(tmp, { recursive: true, force: true });
-    throw new Error(`"${partner.path || "."}" is not a folder at ${partner.sha}`);
+    throw e;
   }
-  fs.cpSync(src, path.join(tmp, partner.name), {
-    recursive: true,
-    verbatimSymlinks: true,
-    filter: (p) => path.basename(p) !== ".git",
-  });
-  fs.rmSync(clone, { recursive: true, force: true });
   return tmp;
 }
