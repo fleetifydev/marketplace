@@ -3,6 +3,14 @@
 All notable changes to this plugin are documented in this file.
 Format: [Keep a Changelog](https://keepachangelog.com/). Versioning: [SemVer](https://semver.org/).
 
+## [1.0.0] - 2026-12-06
+
+### Changed
+- Connects to Notion's official remote MCP server (`https://mcp.notion.com/mcp`) instead of a community package run with npx/uvx. You sign in with OAuth in the browser the first time; nothing runs on your machine.
+
+### Removed
+- The `NOTION_API_KEY` secret: the sign-in replaces it. After updating, sign in once under Settings → MCP.
+
 ## [0.1.3] - 2026-11-26
 
 ### Fixed

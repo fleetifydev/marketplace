@@ -1,7 +1,7 @@
 {
   "name": "sentry",
   "display_name": "Sentry",
-  "version": "0.1.3",
+  "version": "1.0.0",
   "description": "Browse error groups, fetch stack traces, triage issues from Sentry.",
   "author": {
     "name": "Fleetify",
@@ -22,13 +22,7 @@
     "data"
   ],
   "icon": "https://api.iconify.design/logos/sentry-icon.svg",
-  "requires_secrets": [
-    {
-      "key": "SENTRY_AUTH_TOKEN",
-      "label": "Sentry auth token",
-      "url": "https://sentry.io/settings/account/api/auth-tokens/"
-    }
-  ],
+  "requires_secrets": [],
   "declares": {
     "mcp_servers": 1,
     "templates": 0,
