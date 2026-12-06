@@ -178,7 +178,7 @@ Rules:
 
 - **Server ids** must be the plugin's `name`, or start with `<name>-`. All
   plugins' servers share one registry on the user's machine.
-- **`type`** is `stdio`, `http` (Streamable HTTP) or `sse` (the older HTTP+SSE transport; prefer `http`).
+- **`type`** is `stdio` or `http`.
 - **`stdio` servers launch with `npx` (npm) or `uvx` (PyPI),** and `args` must
   start with the package:
   - `npx`: `["-y", "<package>[@version]", …server args]`. `-y`/`--yes` is the
@@ -188,7 +188,7 @@ Rules:
   The package must be a plain npm or PyPI name. Git URLs, tarballs, local
   paths, aliases and custom registries are rejected, as are shell commands,
   `curl`, `docker` and local binaries.
-- **`http` and `sse` servers** need an `https://` `url`. Only the vendor's own
+- **`http` servers** need an `https://` `url`. Only the vendor's own
   endpoint for its own service is accepted (see the acceptance criteria in
   [CONTRIBUTING.md](../CONTRIBUTING.md#what-we-accept)).
 - **Allowed keys** are `type`, `command`, `args`, `env`, `url`, `headers`,
