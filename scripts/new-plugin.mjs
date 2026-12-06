@@ -13,7 +13,7 @@
  * `node scripts/build-marketplace.mjs` until it is replaced, so nothing
  * half-finished can be merged by accident.
  *
- * Never touches marketplace.json. No third-party dependencies.
+ * Never touches marketplace.json or marketplace.v2.json. No third-party dependencies.
  */
 
 import fs from "node:fs";
@@ -244,7 +244,7 @@ Next steps:
   1. Replace every ${TODO} placeholder (see docs/plugin-reference.md).
   2. Run: node scripts/build-marketplace.mjs
   3. Optional: test the plugin in Fleet (see CONTRIBUTING.md, "Test in Fleet").
-  4. Commit the plugin folder and marketplace.json, then open a pull request.`);
+  4. Commit the plugin folder, marketplace.json and marketplace.v2.json, then open a pull request.`);
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {
