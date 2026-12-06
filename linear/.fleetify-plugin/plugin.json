@@ -1,7 +1,7 @@
 {
   "name": "linear",
   "display_name": "Linear",
-  "version": "0.1.3",
+  "version": "1.0.0",
   "description": "Browse issues, projects, and cycles. Create + update Linear issues from chat.",
   "author": {
     "name": "Fleetify",
@@ -22,13 +22,7 @@
     "productivity"
   ],
   "icon": "https://api.iconify.design/logos/linear-icon.svg",
-  "requires_secrets": [
-    {
-      "key": "LINEAR_API_KEY",
-      "label": "Linear API key",
-      "url": "https://linear.app/settings/api"
-    }
-  ],
+  "requires_secrets": [],
   "declares": {
     "mcp_servers": 1,
     "templates": 0,
