@@ -67,7 +67,7 @@ export const ALLOWED_TAGS = Object.freeze(["productivity", "infrastructure", "da
 export const ALLOWED_STDIO_COMMANDS = Object.freeze(["npx", "uvx"]);
 
 /** MCP transports the marketplace accepts. */
-export const ALLOWED_TRANSPORTS = Object.freeze(["stdio", "http", "sse"]);
+export const ALLOWED_TRANSPORTS = Object.freeze(["stdio", "http"]);
 
 /**
  * Keys an MCP server entry may contain. Fleet forwards every key of a server
