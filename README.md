@@ -12,8 +12,10 @@ file (anonymously from GitHub raw) and renders each card in **Browse**.
 - One folder per plugin (`<name>/`), each with its own
   `.fleetify-plugin/plugin.json` manifest, `README.md` and
   `CHANGELOG.md`.
-- `marketplace.v2.json` — the same index with every plugin, which Fleet
-  0.5.0 and later read first; `marketplace.json` keeps only the plugins older
+- `partner-plugins.json` — plugins partners keep in their own repositories,
+  pinned to a reviewed commit (see [the reference](docs/plugin-reference.md#partner-plugins)).
+- `marketplace.v2.json` — the same index with every plugin (partners
+  included), which Fleet 0.5.0 and later read first; `marketplace.json` keeps only the plugins older
   versions can install (see [the reference](docs/plugin-reference.md#fleet-versions-and-the-two-catalogs)).
 - `marketplace.json` — a **generated** index with **inline manifests**
   so the desktop app can list every card in a single HTTP request — no
