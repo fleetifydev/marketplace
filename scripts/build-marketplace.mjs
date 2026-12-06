@@ -27,6 +27,7 @@ import { discoverPluginDirs, readJson } from "./lib/catalog.mjs";
 import { emitGithubAnnotations, hasErrors, printIssues } from "./lib/issues.mjs";
 import { compareSemver, findDuplicateServerIds, validatePlugin } from "./lib/validate.mjs";
 import { V2_MIN_FLEETIFY_VERSION } from "./lib/constants.mjs";
+import { fetchPartner, loadPartners, PARTNERS_FILE } from "./lib/partners.mjs";
 
 const SCRIPT_DIR = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(SCRIPT_DIR, "..");
@@ -103,11 +104,38 @@ function main() {
     if (result.manifest) manifests.set(dir, result.manifest);
     servers.push({ dir, serverIds: result.serverIds });
   }
+
+  // Partner plugins: fetched at their pinned commit and validated the same
+  // way, under their catalog name.
+  const { partners, issues: partnerIssues } = loadPartners(REPO_ROOT);
+  issues.push(...partnerIssues);
+  const partnerManifests = new Map();
+  for (const partner of partners) {
+    if (pluginDirs.includes(partner.name)) {
+      issues.push({ level: "error", file: PARTNERS_FILE, message: `"${partner.name}" is also a plugin folder in this repo` });
+      continue;
+    }
+    let tmp;
+    try {
+      tmp = fetchPartner(partner);
+    } catch (e) {
+      issues.push({ level: "error", file: PARTNERS_FILE, message: `"${partner.name}": couldn't fetch ${partner.repo} at ${partner.sha}: ${String(e.stderr || e.message).trim()}` });
+      continue;
+    }
+    try {
+      const result = validatePlugin(tmp, partner.name);
+      issues.push(...result.issues.map((i) => ({ ...i, file: `${PARTNERS_FILE} → ${partner.name}/${i.file ?? ""}`.replace(/\/$/, "") })));
+      if (result.manifest) partnerManifests.set(partner.name, result.manifest);
+      servers.push({ dir: partner.name, serverIds: result.serverIds });
+    } finally {
+      fs.rmSync(tmp, { recursive: true, force: true });
+    }
+  }
   issues.push(...findDuplicateServerIds(servers));
 
-  // Featured entries must reference real plugin dirs.
+  // Featured entries must reference real plugin dirs (or partners).
   for (const f of meta.featured) {
-    if (!pluginDirs.includes(f)) {
+    if (!pluginDirs.includes(f) && !partnerManifests.has(f)) {
       issues.push({
         level: "error",
         file: "scripts/marketplace.meta.json",
@@ -139,7 +167,19 @@ function main() {
     icon: meta.icon,
   };
   const doc = { ...head, plugins: plugins.filter((p) => legacyListable(p.manifest)) };
-  const v2Doc = { ...head, plugins };
+  // Partners only in the v2 catalog: older apps would look for them here.
+  const partnerEntries = partners
+    .filter((p) => partnerManifests.has(p.name))
+    .map((p) => ({
+      path: p.name,
+      featured: featuredSet.has(p.name),
+      manifest: partnerManifests.get(p.name),
+      remote: { repo: p.repo, path: p.path, sha: p.sha },
+    }));
+  const v2Doc = {
+    ...head,
+    plugins: [...plugins, ...partnerEntries].sort((a, b) => a.path.localeCompare(b.path)),
+  };
 
   const rendered = serialize(doc);
   const renderedV2 = serialize(v2Doc);
@@ -184,7 +224,7 @@ function main() {
   // Write mode (default / --write).
   fs.writeFileSync(OUTPUT_PATH, rendered);
   fs.writeFileSync(V2_OUTPUT_PATH, renderedV2);
-  console.log(`Wrote marketplace.json — ${doc.plugins.length} plugins, and marketplace.v2.json — ${plugins.length} plugins (${featuredCount} featured).`);
+  console.log(`Wrote marketplace.json — ${doc.plugins.length} plugins, and marketplace.v2.json — ${v2Doc.plugins.length} plugins (${featuredCount} featured, ${partnerEntries.length} from partners).`);
   for (const dir of desync) console.log(`DESYNC FIXED: ${dir}`);
   if (desync.length === 0) {
     console.log("No inline-manifest desyncs detected (every plugin.json already matched).");

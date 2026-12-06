@@ -229,6 +229,37 @@ Commit both; CI checks that both are in sync.
   `pkg==1.2.3` (PyPI). The security review flags unpinned packages so
   reviewers can weigh them.
 
+## Partner plugins
+
+A partner can keep its plugin in its own repository. List it in
+`partner-plugins.json` at the root of this repo, pinned to the commit that was
+reviewed:
+
+```json
+{
+  "plugins": [
+    {
+      "name": "acme",
+      "repo": "https://github.com/acme/fleet-plugin",
+      "path": "plugin",
+      "sha": "0123456789abcdef0123456789abcdef01234567"
+    }
+  ]
+}
+```
+
+- `name` is the plugin's catalog name and must equal its manifest's `name`.
+- `repo` is an `https://github.com/<owner>/<repo>` URL.
+- `path` is the plugin's folder there, or `""` for the repository root.
+- `sha` is a full 40-character commit id. To ship a new version, bump the
+  pin in a pull request, which is reviewed like any change here.
+
+The build fetches each partner at its commit and validates it exactly like a
+plugin in this repo: same layout, manifest and `mcp.json` rules. It is listed
+only in `marketplace.v2.json`, with a `remote` pointer, and Fleet 0.5.0 and
+later install it from the partner's repository at that commit. Older versions
+never see it.
+
 ## Secrets
 
 Declare every credential the plugin needs in `requires_secrets`. Each entry
