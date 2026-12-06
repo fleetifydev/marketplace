@@ -32,6 +32,9 @@ import {
   SCAFFOLD_MARKER,
   SECRET_KEY_RE,
   SEMVER_RE,
+  AUTH_PROVIDERS,
+  V2_MIN_FLEETIFY_VERSION,
+  V2_SERVER_KEYS,
   VENDOR_DIRS,
 } from "./constants.mjs";
 import { findPlaceholders, parsePackageSpec } from "./mcp.mjs";
@@ -437,6 +440,7 @@ export function validatePlugin(repoRoot, dirName) {
       const entries = Object.entries(mcp.value.mcpServers);
       mcpCount = entries.length;
       if (mcpCount === 0) error(MCP, `mcp.json defines no servers — add a server or delete mcp.json${see("mcpjson")}`);
+      const v2Keys = new Set();
       for (const [id, server] of entries) {
         const at = `server ${q(id)}`;
         serverIds.push(id);
@@ -450,7 +454,12 @@ export function validatePlugin(repoRoot, dirName) {
         for (const k of Object.keys(server)) {
           if (!MCP_SERVER_KEYS.includes(k)) {
             error(MCP, `${at}: unknown key ${q(k)} — Fleet passes every key to the agents, so only ${MCP_SERVER_KEYS.join(", ")} are allowed${see("mcpjson")}`);
+          } else if (V2_SERVER_KEYS.includes(k)) {
+            v2Keys.add(k);
           }
+        }
+        if (server.description !== undefined && (typeof server.description !== "string" || server.description.length > 200)) {
+          error(MCP, `${at}: "description" must be a string of at most 200 characters${see("mcpjson")}`);
         }
         if (!ALLOWED_TRANSPORTS.includes(server.type)) {
           error(MCP, `${at}: "type" must be one of ${ALLOWED_TRANSPORTS.join(", ")} (got ${q(server.type)})${see("mcpjson")}`);
@@ -473,6 +482,9 @@ export function validatePlugin(repoRoot, dirName) {
           if (server.env !== undefined && !isStringMap(server.env)) {
             error(MCP, `${at}: "env" must be an object of string values`);
           }
+          if (server.auth !== undefined) {
+            error(MCP, `${at}: "auth" is only for remote (http) servers${see("mcpjson")}`);
+          }
         } else {
           if (typeof server.url !== "string" || !server.url.startsWith("https://")) {
             error(MCP, `${at}: "url" must start with https:// (got ${q(server.url)})${see("mcpjson")}`);
@@ -480,6 +492,13 @@ export function validatePlugin(repoRoot, dirName) {
           if (server.headers !== undefined && !isStringMap(server.headers)) {
             error(MCP, `${at}: "headers" must be an object of string values`);
           }
+          if (server.auth !== undefined) checkAuth(server, at, (msg) => error(MCP, msg));
+        }
+      }
+      if (v2Keys.size > 0) {
+        const min = manifest.min_fleetify_version;
+        if (typeof min !== "string" || !SEMVER_RE.test(min) || compareSemver(min, V2_MIN_FLEETIFY_VERSION) < 0) {
+          error(MF, `mcp.json uses ${[...v2Keys].map(q).join(", ")}, which Fleet understands from ${V2_MIN_FLEETIFY_VERSION} on — set "min_fleetify_version" to "${V2_MIN_FLEETIFY_VERSION}" or later${see("mcpjson")}`);
         }
       }
       const reported = new Set();
@@ -581,4 +600,66 @@ export function validatePlugin(repoRoot, dirName) {
   }
 
   return { manifest, issues, serverIds };
+}
+
+/**
+ * Check a remote server's `auth`: `{ "provider": "<id>" }` naming a built-in
+ * provider, on an `http` server whose URL is that provider's own host.
+ */
+function checkAuth(server, at, fail) {
+  const { auth } = server;
+  const keys = isPlainObject(auth) ? Object.keys(auth) : null;
+  if (!keys || keys.length !== 1 || keys[0] !== "provider" || typeof auth.provider !== "string") {
+    fail(`${at}: "auth" must be { "provider": "<id>" } (got ${q(auth)})${see("mcpjson")}`);
+    return;
+  }
+  const hostOk = Object.prototype.hasOwnProperty.call(AUTH_PROVIDERS, auth.provider)
+    ? AUTH_PROVIDERS[auth.provider]
+    : null;
+  if (!hostOk) {
+    fail(`${at}: unknown auth provider ${q(auth.provider)} — one of ${Object.keys(AUTH_PROVIDERS).join(", ")}${see("mcpjson")}`);
+    return;
+  }
+  if (server.type !== "http") {
+    fail(`${at}: "auth" needs "type": "http" (got ${q(server.type)})${see("mcpjson")}`);
+    return;
+  }
+  const host = typeof server.url === "string" && URL.canParse(server.url) ? new URL(server.url).hostname : "";
+  if (!hostOk(host)) {
+    fail(`${at}: a server signed in through ${q(auth.provider)} must use that provider's own host (got ${q(host)})${see("mcpjson")}`);
+  }
+}
+
+/**
+ * Compare two strict semver versions by SemVer precedence: negative when `a`
+ * is older than `b`, 0 when equal, positive when newer. A prerelease sorts
+ * below its release (`0.5.0-rc.1` < `0.5.0`); build metadata is ignored.
+ */
+export function compareSemver(a, b) {
+  const split = (v) => {
+    const noBuild = v.split("+")[0];
+    const dash = noBuild.indexOf("-");
+    const core = (dash === -1 ? noBuild : noBuild.slice(0, dash)).split(".").map(Number);
+    const pre = dash === -1 ? [] : noBuild.slice(dash + 1).split(".");
+    return { core, pre };
+  };
+  const [pa, pb] = [split(a), split(b)];
+  for (let i = 0; i < 3; i += 1) {
+    if (pa.core[i] !== pb.core[i]) return pa.core[i] - pb.core[i];
+  }
+  if (pa.pre.length === 0 || pb.pre.length === 0) return pb.pre.length - pa.pre.length;
+  for (let i = 0; i < Math.max(pa.pre.length, pb.pre.length); i += 1) {
+    const x = pa.pre[i];
+    const y = pb.pre[i];
+    if (x === undefined) return -1;
+    if (y === undefined) return 1;
+    if (x === y) continue;
+    const xn = /^\d+$/.test(x);
+    const yn = /^\d+$/.test(y);
+    if (xn && yn) return Number(x) - Number(y);
+    if (xn) return -1;
+    if (yn) return 1;
+    return x < y ? -1 : 1;
+  }
+  return 0;
 }

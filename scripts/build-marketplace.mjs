@@ -25,12 +25,27 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { discoverPluginDirs, readJson } from "./lib/catalog.mjs";
 import { emitGithubAnnotations, hasErrors, printIssues } from "./lib/issues.mjs";
-import { findDuplicateServerIds, validatePlugin } from "./lib/validate.mjs";
+import { compareSemver, findDuplicateServerIds, validatePlugin } from "./lib/validate.mjs";
+import { V2_MIN_FLEETIFY_VERSION } from "./lib/constants.mjs";
 
 const SCRIPT_DIR = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(SCRIPT_DIR, "..");
 const META_PATH = path.join(SCRIPT_DIR, "marketplace.meta.json");
 const OUTPUT_PATH = path.join(REPO_ROOT, "marketplace.json");
+/**
+ * Every plugin, for Fleet from V2_MIN_FLEETIFY_VERSION on, which reads this
+ * file first. `marketplace.json` keeps only the plugins older Fleet versions
+ * can install (no `min_fleetify_version` at or above that version), so a
+ * plugin that needs the v2 server keys never reaches an app that would pass
+ * them to its agents.
+ */
+const V2_OUTPUT_PATH = path.join(REPO_ROOT, "marketplace.v2.json");
+
+/** Whether an older Fleet version may list `manifest`. */
+function legacyListable(manifest) {
+  const min = manifest && manifest.min_fleetify_version;
+  return typeof min !== "string" || compareSemver(min, V2_MIN_FLEETIFY_VERSION) < 0;
+}
 
 /**
  * Validate the editorial meta file. Returns the parsed meta.
@@ -117,15 +132,17 @@ function main() {
     manifest: manifests.get(dir),
   }));
 
-  const doc = {
+  const head = {
     name: meta.name,
     description: meta.description,
     homepage: meta.homepage,
     icon: meta.icon,
-    plugins,
   };
+  const doc = { ...head, plugins: plugins.filter((p) => legacyListable(p.manifest)) };
+  const v2Doc = { ...head, plugins };
 
   const rendered = serialize(doc);
+  const renderedV2 = serialize(v2Doc);
   const featuredCount = plugins.filter((p) => p.featured).length;
 
   // Compute DESYNC list: plugins whose OLD on-disk marketplace.json inline
@@ -155,8 +172,9 @@ function main() {
 
   if (checkMode) {
     const onDisk = fs.existsSync(OUTPUT_PATH) ? fs.readFileSync(OUTPUT_PATH, "utf8") : null;
-    if (onDisk !== rendered) {
-      console.error("marketplace.json out of sync — run: node scripts/build-marketplace.mjs");
+    const onDiskV2 = fs.existsSync(V2_OUTPUT_PATH) ? fs.readFileSync(V2_OUTPUT_PATH, "utf8") : null;
+    if (onDisk !== rendered || onDiskV2 !== renderedV2) {
+      console.error("marketplace.json / marketplace.v2.json out of sync — run: node scripts/build-marketplace.mjs");
       process.exit(1);
     }
     console.log(`OK  marketplace.json in sync — ${plugins.length} plugins, ${featuredCount} featured.`);
@@ -165,7 +183,8 @@ function main() {
 
   // Write mode (default / --write).
   fs.writeFileSync(OUTPUT_PATH, rendered);
-  console.log(`Wrote marketplace.json — ${plugins.length} plugins, ${featuredCount} featured.`);
+  fs.writeFileSync(V2_OUTPUT_PATH, renderedV2);
+  console.log(`Wrote marketplace.json — ${doc.plugins.length} plugins, and marketplace.v2.json — ${plugins.length} plugins (${featuredCount} featured).`);
   for (const dir of desync) console.log(`DESYNC FIXED: ${dir}`);
   if (desync.length === 0) {
     console.log("No inline-manifest desyncs detected (every plugin.json already matched).");
