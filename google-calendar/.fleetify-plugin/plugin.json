@@ -1,7 +1,7 @@
 {
   "name": "google-calendar",
   "display_name": "Google Calendar",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "See your calendars, find free time and manage events, through Google's official Calendar MCP server.",
   "author": {
     "name": "Fleetify",
@@ -31,6 +31,6 @@
     "prompts": 0,
     "providers": {}
   },
-  "homepage": "https://github.com/fleetifydev/marketplace/tree/main/google-calendar",
+  "homepage": "https://github.com/fleetifydev/plugins/tree/main/google-calendar",
   "license": "MIT"
 }

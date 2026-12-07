@@ -12,4 +12,4 @@ Needs Fleet 0.5.0 or later.
 
 ## Install
 
-Use Fleet's Marketplace and click **Get** on the GitHub card, then **Connect**.
+GitHub is built into Fleet: open **Plugins**, find GitHub under Built-in, and choose **Connect**.

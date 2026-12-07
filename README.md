@@ -1,9 +1,9 @@
-# Fleetify Marketplace
+# Fleetify Plugins
 
 The official Fleet plugin catalog. Every plugin here ships as a sub-
 directory with a `.fleetify-plugin/plugin.json` manifest. The top-level
-`marketplace.json` indexes the lot — Fleet's desktop app reads this
-file (anonymously from GitHub raw) and renders each card in **Browse**.
+`plugins.json` indexes the lot — Fleet's desktop app reads this file
+(anonymously from GitHub raw) and renders each card in **Browse**.
 
 ## What's inside
 
@@ -14,16 +14,17 @@ file (anonymously from GitHub raw) and renders each card in **Browse**.
   `CHANGELOG.md`.
 - `partner-plugins.json` — plugins partners keep in their own repositories,
   pinned to a reviewed commit (see [the reference](docs/plugin-reference.md#partner-plugins)).
-- `marketplace.v2.json` — the same index with every plugin (partners
-  included), which Fleet 0.5.0 and later read first; `marketplace.json` keeps only the plugins older
-  versions can install (see [the reference](docs/plugin-reference.md#fleet-versions-and-the-two-catalogs)).
-- `marketplace.json` — a **generated** index with **inline manifests**
-  so the desktop app can list every card in a single HTTP request — no
-  per-plugin fetch loop, no GitHub anonymous rate-limit pain. Build it
-  with `node scripts/build-marketplace.mjs`; never hand-edit it.
+- `plugins.json` — a **generated** index of every plugin (partners
+  included) with **inline manifests**, so the desktop app can list every
+  card in a single HTTP request — no per-plugin fetch loop, no GitHub
+  anonymous rate-limit pain. Build it with `node scripts/build-catalog.mjs`;
+  never hand-edit it.
+- `marketplace.json` — the legacy index Fleet versions before 0.5.0 read,
+  with only the plugins they can install; generated alongside, and removed
+  once those versions are gone (see [the reference](docs/plugin-reference.md#fleet-versions-and-the-two-catalogs)).
 - Featured rotation driven by the `featured` list in
-  `scripts/marketplace.meta.json` (surfaced as `featured: true` per
-  entry in `marketplace.json`); the rest grouped by `tags` into Browse
+  `scripts/catalog.meta.json` (surfaced as `featured: true` per
+  entry in `plugins.json`); the rest grouped by `tags` into Browse
   rows.
 
 ### At a glance
@@ -60,7 +61,7 @@ Quick start:
 
 ```bash
 node scripts/new-plugin.mjs my-plugin --type mcp   # scaffold (or: skill, template)
-node scripts/build-marketplace.mjs                 # validate + regenerate marketplace.json
+node scripts/build-catalog.mjs                 # validate + regenerate the catalogs
 ```
 
 Every pull request is checked by CI and reviewed by Fleetify
@@ -73,12 +74,12 @@ report vulnerabilities privately as described in
 
 You don't need this repo to be the source of your plugins — any
 public GitHub repo with the same shape (a top-level
-`marketplace.json`, or a single `.fleetify-plugin/plugin.json` for a
-one-plugin marketplace) works. In Fleet desktop:
-**Sources → + Add Marketplace → paste your repo URL.** Fleet reads the
+`plugins.json`, or a single `.fleetify-plugin/plugin.json` for a
+one-plugin repo) works. In Fleet desktop:
+**Plugins → Sources → Add source → paste your repo URL.** Fleet reads the
 repo's **default branch**.
 
-Private team marketplaces follow the same recipe — host the repo
+Private team catalogs follow the same recipe — host the repo
 inside your org, share the URL with your team, and every member adds
 it as their own source. No central registration step, no Fleet-side
 gatekeeping.

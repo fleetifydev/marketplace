@@ -5,7 +5,7 @@ Everything a plugin in this catalog must contain, and the rules CI checks.
 The validator is the source of truth: the rules below are enforced by
 [`scripts/lib/validate.mjs`](../scripts/lib/validate.mjs), using the values in
 [`scripts/lib/constants.mjs`](../scripts/lib/constants.mjs). Run
-`node scripts/build-marketplace.mjs` at any time to check your plugin; every
+`node scripts/build-catalog.mjs` at any time to check your plugin; every
 error message links back to the relevant section of this page.
 
 New to the repo? Start with [CONTRIBUTING.md](../CONTRIBUTING.md). The quickest
@@ -60,7 +60,7 @@ above. Symlinks are rejected, and `plugin.json` and `mcp.json` may be at most
 | `icon` | yes | An `https://` URL; [Iconify](https://icon-sets.iconify.design/) is recommended, as `https://api.iconify.design/<prefix>/<name>.svg` (the old `<prefix>:<name>.svg` form answers 404). Fleet does not render relative paths | `"https://api.iconify.design/logos/github-icon.svg"` |
 | `requires_secrets` | no | See [Secrets](#secrets) | `[]` |
 | `declares` | yes | Component counts; see [declares](#declares) | |
-| `homepage` | yes | An `https://` URL. For plugins in this repo use `https://github.com/fleetifydev/marketplace/tree/main/<name>` | |
+| `homepage` | yes | An `https://` URL. For plugins in this repo use `https://github.com/fleetifydev/plugins/tree/main/<name>` | |
 | `license` | yes | An SPDX identifier | `"MIT"` |
 | `min_fleetify_version` | no | SemVer; the oldest Fleet version the plugin supports | `"0.5.0"` |
 
@@ -214,12 +214,18 @@ Rules:
 which Fleet does from **0.5.0** on. A plugin that uses either must set
 `"min_fleetify_version": "0.5.0"` (or later), and CI says so if it doesn't.
 
-`node scripts/build-marketplace.mjs` writes two catalogs:
+`node scripts/build-catalog.mjs` writes two catalogs:
 
-- `marketplace.v2.json`: every plugin. Fleet 0.5.0 and later read it first.
-- `marketplace.json`: only the plugins older Fleet versions can install (no
+- `plugins.json`: every plugin. Fleet 0.5.0 and later read it first.
+- `marketplace.json` (legacy, for Fleet before 0.5.0): only the plugins older Fleet versions can install (no
   `min_fleetify_version` of 0.5.0 or later), so a plugin that needs the new
   keys never reaches an app that would pass them to its agents.
+
+The build marks a plugin as a connector (`"connector": true` in both
+catalogs) when one of its servers is a vendor's remote `http` server, which
+the user signs in to with Connect. Fleet lists connectors in their own
+section (Connectors), except the ones built into Fleet, such as GitHub,
+which it lists under Built-in; nothing in the plugin sets it.
 
 Commit both; CI checks that both are in sync.
 - **Placeholders:**
@@ -261,7 +267,7 @@ reviewed:
 
 The build fetches each partner at its commit and validates it exactly like a
 plugin in this repo: same layout, manifest and `mcp.json` rules. It is listed
-only in `marketplace.v2.json`, with a `remote` pointer, and Fleet 0.5.0 and
+only in `plugins.json`, with a `remote` pointer, and Fleet 0.5.0 and
 later install it from the partner's repository at that commit. Older versions
 never see it.
 

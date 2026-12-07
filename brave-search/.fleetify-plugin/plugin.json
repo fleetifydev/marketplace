@@ -1,7 +1,7 @@
 {
   "name": "brave-search",
   "display_name": "Brave Search",
-  "version": "0.1.3",
+  "version": "0.1.4",
   "description": "Anonymous web + local search via Brave's API. Default goto for grounded research.",
   "author": {
     "name": "Fleetify",
@@ -36,6 +36,6 @@
     "prompts": 0,
     "providers": {}
   },
-  "homepage": "https://github.com/fleetifydev/marketplace/tree/main/brave-search",
+  "homepage": "https://github.com/fleetifydev/plugins/tree/main/brave-search",
   "license": "MIT"
 }

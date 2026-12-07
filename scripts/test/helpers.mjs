@@ -76,7 +76,7 @@ function baseManifest(name, type) {
     icon: "https://api.iconify.design/mdi/puzzle-outline.svg",
     requires_secrets: [],
     declares: { mcp_servers: 0, templates: 0, workflows: 0, prompts: 0, providers: {} },
-    homepage: `https://github.com/fleetifydev/marketplace/tree/main/${name}`,
+    homepage: `https://github.com/fleetifydev/plugins/tree/main/${name}`,
     license: "MIT",
   };
 }

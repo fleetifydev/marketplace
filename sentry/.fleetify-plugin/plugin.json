@@ -1,7 +1,7 @@
 {
   "name": "sentry",
   "display_name": "Sentry",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Browse error groups, fetch stack traces, triage issues from Sentry.",
   "author": {
     "name": "Fleetify",
@@ -30,6 +30,6 @@
     "prompts": 0,
     "providers": {}
   },
-  "homepage": "https://github.com/fleetifydev/marketplace/tree/main/sentry",
+  "homepage": "https://github.com/fleetifydev/plugins/tree/main/sentry",
   "license": "MIT"
 }

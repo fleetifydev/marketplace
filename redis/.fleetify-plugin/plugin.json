@@ -1,7 +1,7 @@
 {
   "name": "redis",
   "display_name": "Redis",
-  "version": "0.1.3",
+  "version": "0.1.4",
   "description": "Read-only Redis client: keys, hashes, lists, sorted-sets inspection.",
   "author": {
     "name": "Fleetify",
@@ -35,6 +35,6 @@
     "prompts": 0,
     "providers": {}
   },
-  "homepage": "https://github.com/fleetifydev/marketplace/tree/main/redis",
+  "homepage": "https://github.com/fleetifydev/plugins/tree/main/redis",
   "license": "MIT"
 }

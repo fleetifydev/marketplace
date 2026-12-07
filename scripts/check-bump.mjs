@@ -33,7 +33,7 @@ const MANIFEST_SUBPATH = ".fleetify-plugin/plugin.json"; // POSIX: matches git p
 /** First path segments that are never plugin dirs. */
 const NON_PLUGIN_TOP = new Set([".github", "scripts"]);
 /** Root files to ignore outright. */
-const IGNORED_ROOT_FILES = new Set(["README.md", "marketplace.json", "LICENSE"]);
+const IGNORED_ROOT_FILES = new Set(["README.md", "plugins.json", "marketplace.json", "LICENSE"]);
 
 /**
  * Run git, returning trimmed stdout, or null if the command fails.
@@ -150,7 +150,7 @@ function main() {
     const seg = file.split("/");
     const top = seg[0];
     if (seg.length === 1) {
-      // Root-level file; ignored regardless of name (README/marketplace/LICENSE
+      // Root-level file; ignored regardless of name (README/catalogs/LICENSE
       // explicitly, and anything else at root is not a plugin change either).
       continue;
     }

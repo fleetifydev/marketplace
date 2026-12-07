@@ -4,4 +4,4 @@ Read issues, MRs, pipelines, and code from GitLab projects.
 
 ## Install
 
-Use Fleet's Marketplace and click **Get** on the GitLab card.
+In Fleet, open **Plugins** and click **Get** on the GitLab card.

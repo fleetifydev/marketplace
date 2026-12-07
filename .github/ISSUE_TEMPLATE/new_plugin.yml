@@ -6,7 +6,7 @@ body:
     attributes:
       value: |
         Please check the acceptance criteria in CONTRIBUTING.md first:
-        https://github.com/fleetifydev/marketplace/blob/main/CONTRIBUTING.md#what-we-accept
+        https://github.com/fleetifydev/plugins/blob/main/CONTRIBUTING.md#what-we-accept
         A maintainer will confirm whether the plugin fits before you invest time in it.
   - type: input
     id: service

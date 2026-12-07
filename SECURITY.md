@@ -26,7 +26,7 @@ Out of scope, and where to go instead:
 **Please do not open a public issue or pull request.**
 
 1. **Preferred:** report it privately through GitHub at
-   <https://github.com/fleetifydev/marketplace/security/advisories/new>.
+   <https://github.com/fleetifydev/plugins/security/advisories/new>.
 2. **Alternatively:** email [security@fleetify.dev](mailto:security@fleetify.dev).
 
 Please include:
@@ -46,7 +46,7 @@ Please include:
 
 If a plugin turns out to be malicious or compromised, maintainers remove it from
 the catalog, or revert it to a known-good version. We then publish a
-[GitHub Security Advisory](https://github.com/fleetifydev/marketplace/security/advisories)
+[GitHub Security Advisory](https://github.com/fleetifydev/plugins/security/advisories)
 that tells affected users how to uninstall it and rotate any credentials they
 entered.
 

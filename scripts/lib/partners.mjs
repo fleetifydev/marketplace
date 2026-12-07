@@ -9,7 +9,7 @@
  *
  * The build fetches each one at its commit, validates it exactly like a
  * plugin in this repo (under its `name`), and lists it with a `remote`
- * pointer in `marketplace.v2.json` only: Fleet installs it from the
+ * pointer in `plugins.json` only: Fleet installs it from the
  * partner's repo at that commit (from 0.5.0 on); older versions, which
  * would look for it in this repo, never see it.
  */

@@ -1,4 +1,4 @@
-# Contributing to the Fleetify Marketplace
+# Contributing to Fleetify Plugins
 
 Thanks for helping grow the Fleet plugin catalog. This guide covers adding a
 new plugin or improving an existing one: what we accept, how to check your
@@ -18,7 +18,7 @@ locally, so most problems surface before you open the PR.
 - **Improvements to existing plugins:** fixes, new capabilities, support for
   more agents, better docs or metadata.
 - **Bug reports and plugin proposals,** through the
-  [issue forms](https://github.com/fleetifydev/marketplace/issues/new/choose).
+  [issue forms](https://github.com/fleetifydev/plugins/issues/new/choose).
 - **Fixes to the docs and tooling** in this repo.
 
 ## What we accept
@@ -55,16 +55,16 @@ automatically.
    *(CI)*. Open an issue first if you need one.
 7. **You are the author.** Put your own name in `author`. Maintainers may later
    update, feature or remove any plugin. The Featured row
-   (`scripts/marketplace.meta.json`) is curated by maintainers, so please don't
+   (`scripts/catalog.meta.json`) is curated by maintainers, so please don't
    edit it.
 
 ## Before you start
 
-- Search [existing issues](https://github.com/fleetifydev/marketplace/issues)
-  and [pull requests](https://github.com/fleetifydev/marketplace/pulls) to avoid
+- Search [existing issues](https://github.com/fleetifydev/plugins/issues)
+  and [pull requests](https://github.com/fleetifydev/plugins/pulls) to avoid
   duplicate work.
 - **New plugin?** Opening a
-  [New plugin proposal](https://github.com/fleetifydev/marketplace/issues/new?template=new_plugin.yml)
+  [New plugin proposal](https://github.com/fleetifydev/plugins/issues/new?template=new_plugin.yml)
   first is recommended but not required. A maintainer can confirm it fits
   before you spend time on it.
 - Small fixes, such as a typo or a broken link, can go straight to a pull
@@ -76,10 +76,10 @@ You need [Node.js](https://nodejs.org/) 22 or newer and Git. There are no
 dependencies to install.
 
 ```bash
-# Fork https://github.com/fleetifydev/marketplace on GitHub, then:
-git clone https://github.com/<you>/marketplace.git
-cd marketplace
-git remote add upstream https://github.com/fleetifydev/marketplace.git
+# Fork https://github.com/fleetifydev/plugins on GitHub, then:
+git clone https://github.com/<you>/plugins.git
+cd plugins
+git remote add upstream https://github.com/fleetifydev/plugins.git
 git switch -c feat/my-plugin
 ```
 
@@ -116,17 +116,17 @@ git switch -c feat/my-plugin
 ## Check your change locally
 
 ```bash
-node scripts/build-marketplace.mjs               # validate every plugin, regenerate marketplace.json + marketplace.v2.json
+node scripts/build-catalog.mjs               # validate every plugin, regenerate plugins.json (+ the legacy marketplace.json)
 git fetch upstream
 node scripts/check-bump.mjs upstream/main        # changed plugins bumped version + CHANGELOG
 node scripts/security-report.mjs upstream/main   # preview the summary reviewers will see
 node --test "scripts/test/*.test.mjs"            # only if you changed scripts/
 ```
 
-- **Validation output.** `build-marketplace.mjs` lists every problem with the
+- **Validation output.** `build-catalog.mjs` lists every problem with the
   file, what is wrong, how to fix it, and a link to the matching section of the
   plugin reference. Warnings don't fail the build, but please address them.
-- **`marketplace.json` and `marketplace.v2.json` are generated.** Never edit
+- **`plugins.json` and the legacy `marketplace.json` are generated.** Never edit
   them by hand. Commit both regenerated files together with your plugin
   changes.
 
@@ -137,10 +137,10 @@ To try your plugin end to end:
 
 1. Get Fleet at <https://fleetify.dev/download>. Downloads may be behind a
    waitlist before launch.
-2. Fleet reads a marketplace from its **default branch**. Push your branch to
+2. Fleet reads a plugin catalog from its **default branch**. Push your branch to
    your fork and temporarily make it the fork's default branch
    (**Settings → General → Default branch**).
-3. In Fleet, open **Sources → + Add Marketplace**, paste your fork's URL, and
+3. In Fleet, open **Plugins → Sources → Add source**, paste your fork's URL, and
    install your plugin.
 4. Check that the MCP server starts and its tools work, or that the skill or
    template shows up for your agents.
@@ -161,7 +161,7 @@ To try your plugin end to end:
 ## Review process
 
 1. **CI (`validate`)** runs the plugin validator, checks that
-   `marketplace.json` and `marketplace.v2.json` are in sync, checks version
+   `plugins.json` and the legacy `marketplace.json` are in sync, checks version
    bumps and CHANGELOG entries,
    and runs the tooling tests. It must be green. Problems appear inline on your
    diff.
@@ -185,14 +185,14 @@ To try your plugin end to end:
 ## Resolving catalog conflicts
 
 Two open pull requests that both touch plugins will both change
-`marketplace.json` and `marketplace.v2.json`. If yours conflicts, don't
+`plugins.json` and the legacy `marketplace.json`. If yours conflicts, don't
 resolve them by hand. Regenerate them instead:
 
 ```bash
 git fetch upstream
 git merge upstream/main
-node scripts/build-marketplace.mjs   # rewrites both catalogs from the manifests
-git add marketplace.json marketplace.v2.json
+node scripts/build-catalog.mjs   # rewrites both catalogs from the manifests
+git add marketplace.json plugins.json
 git commit
 ```
 
@@ -209,7 +209,7 @@ git commit
 - Everyone taking part is expected to follow the
   [Code of Conduct](CODE_OF_CONDUCT.md).
 - **Questions about the catalog or a plugin:** open an
-  [issue](https://github.com/fleetifydev/marketplace/issues/new/choose).
+  [issue](https://github.com/fleetifydev/plugins/issues/new/choose).
 - **Questions about the Fleet app itself:** use <https://fleetify.dev/contact>.
 - **Security problems:** please follow [SECURITY.md](SECURITY.md) and never open
   a public issue.
