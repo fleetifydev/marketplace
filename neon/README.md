@@ -8,4 +8,4 @@ Connects to Neon's official remote MCP at `https://mcp.neon.tech/mcp`. You sign 
 
 In Fleet, open **Plugins**, click **Get** on the Neon card (under Connectors), then **Connect**.
 
-With Fleet before 0.5.0, add it the same way and sign in from **Settings → MCP** (**Authenticate**) instead.
+With Fleet before 0.5.0, click **Get** on the Neon card in the plugin catalog, then sign in from **Settings → MCP** (**Authenticate**).

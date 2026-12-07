@@ -8,4 +8,4 @@ Connects to Atlassian's official remote MCP server at `https://mcp.atlassian.com
 
 In Fleet, open **Plugins**, click **Get** on the Jira card (under Connectors), then **Connect**.
 
-With Fleet before 0.5.0, add it the same way and sign in from **Settings → MCP** (**Authenticate**) instead.
+With Fleet before 0.5.0, click **Get** on the Jira card in the plugin catalog, then sign in from **Settings → MCP** (**Authenticate**).
