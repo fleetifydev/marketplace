@@ -4,4 +4,4 @@ Inspect AWS resources — EC2, S3, Lambda, IAM — with read-only credentials.
 
 ## Install
 
-Use Fleet's Marketplace and click **Get** on the AWS card.
+In Fleet, open **Plugins** and click **Get** on the AWS card.

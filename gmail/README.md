@@ -12,4 +12,4 @@ Google is still reviewing Fleetify's access, so for now only invited test accoun
 
 ## Install
 
-Use Fleet's Marketplace and click **Get** on the Gmail card, then **Connect**.
+In Fleet, open **Plugins** and click **Get** on the Gmail card, then **Connect**.

@@ -55,7 +55,7 @@ automatically.
    *(CI)*. Open an issue first if you need one.
 7. **You are the author.** Put your own name in `author`. Maintainers may later
    update, feature or remove any plugin. The Featured row
-   (`scripts/marketplace.meta.json`) is curated by maintainers, so please don't
+   (`scripts/catalog.meta.json`) is curated by maintainers, so please don't
    edit it.
 
 ## Before you start
@@ -116,17 +116,17 @@ git switch -c feat/my-plugin
 ## Check your change locally
 
 ```bash
-node scripts/build-marketplace.mjs               # validate every plugin, regenerate marketplace.json + marketplace.v2.json
+node scripts/build-catalog.mjs               # validate every plugin, regenerate plugins.json (+ the legacy marketplace.json)
 git fetch upstream
 node scripts/check-bump.mjs upstream/main        # changed plugins bumped version + CHANGELOG
 node scripts/security-report.mjs upstream/main   # preview the summary reviewers will see
 node --test "scripts/test/*.test.mjs"            # only if you changed scripts/
 ```
 
-- **Validation output.** `build-marketplace.mjs` lists every problem with the
+- **Validation output.** `build-catalog.mjs` lists every problem with the
   file, what is wrong, how to fix it, and a link to the matching section of the
   plugin reference. Warnings don't fail the build, but please address them.
-- **`marketplace.json` and `marketplace.v2.json` are generated.** Never edit
+- **`plugins.json` and the legacy `marketplace.json` are generated.** Never edit
   them by hand. Commit both regenerated files together with your plugin
   changes.
 
@@ -137,7 +137,7 @@ To try your plugin end to end:
 
 1. Get Fleet at <https://fleetify.dev/download>. Downloads may be behind a
    waitlist before launch.
-2. Fleet reads a marketplace from its **default branch**. Push your branch to
+2. Fleet reads a plugin catalog from its **default branch**. Push your branch to
    your fork and temporarily make it the fork's default branch
    (**Settings → General → Default branch**).
 3. In Fleet, open **Plugins → Sources → Add source**, paste your fork's URL, and
@@ -161,7 +161,7 @@ To try your plugin end to end:
 ## Review process
 
 1. **CI (`validate`)** runs the plugin validator, checks that
-   `marketplace.json` and `marketplace.v2.json` are in sync, checks version
+   `plugins.json` and the legacy `marketplace.json` are in sync, checks version
    bumps and CHANGELOG entries,
    and runs the tooling tests. It must be green. Problems appear inline on your
    diff.
@@ -185,14 +185,14 @@ To try your plugin end to end:
 ## Resolving catalog conflicts
 
 Two open pull requests that both touch plugins will both change
-`marketplace.json` and `marketplace.v2.json`. If yours conflicts, don't
+`plugins.json` and the legacy `marketplace.json`. If yours conflicts, don't
 resolve them by hand. Regenerate them instead:
 
 ```bash
 git fetch upstream
 git merge upstream/main
-node scripts/build-marketplace.mjs   # rewrites both catalogs from the manifests
-git add marketplace.json marketplace.v2.json
+node scripts/build-catalog.mjs   # rewrites both catalogs from the manifests
+git add marketplace.json plugins.json
 git commit
 ```
 

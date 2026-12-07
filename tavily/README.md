@@ -4,4 +4,4 @@ LLM-tuned search API: clean snippets, recency-ranked, cite-able.
 
 ## Install
 
-Use Fleet's Marketplace and click **Get** on the Tavily card.
+In Fleet, open **Plugins** and click **Get** on the Tavily card.

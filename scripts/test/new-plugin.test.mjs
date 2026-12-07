@@ -70,7 +70,7 @@ test("provided metadata is used instead of placeholders", (t) => {
   assert.equal(manifest.display_name, "Demo");
   assert.equal(manifest.description, "Does demo things.");
   assert.deepEqual(manifest.author, { name: "Jane Doe", url: "https://example.com/jane" });
-  assert.equal(manifest.homepage, "https://github.com/fleetifydev/marketplace/tree/main/demo");
+  assert.equal(manifest.homepage, "https://github.com/fleetifydev/plugins/tree/main/demo");
 });
 
 test("refuses an invalid name, an existing dir, and an unknown type", (t) => {
@@ -92,7 +92,7 @@ test("CLI scaffolds non-interactively and prints next steps", (t) => {
   const r = spawnSync(process.execPath, [SCRIPT, "demo", "--type", "mcp", "--root", root], { encoding: "utf8", input: "" });
   assert.equal(r.status, 0, r.stderr);
   assert.match(r.stdout, /demo\/mcp\.json/);
-  assert.match(r.stdout, /node scripts\/build-marketplace\.mjs/);
+  assert.match(r.stdout, /node scripts\/build-catalog\.mjs/);
 });
 
 test("CLI rejects a missing --type with usage", (t) => {

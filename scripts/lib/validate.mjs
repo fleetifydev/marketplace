@@ -1,8 +1,8 @@
 /**
- * validate.mjs — validate one plugin directory against the marketplace contract.
+ * validate.mjs — validate one plugin directory against the catalog's contract.
  *
  * Mirrors what the Fleet app enforces at install time (provider ids, layout,
- * name, semver) and adds marketplace-level consistency checks (declares
+ * name, semver) and adds catalog-level consistency checks (declares
  * counts, secrets, metadata, launch allowlist). Never throws for data problems:
  * everything is reported as an Issue.
  *
@@ -24,7 +24,7 @@ import {
   KNOWN_PROVIDERS,
   LEGACY_ROOT_DIRS,
   MANIFEST_SUBPATH,
-  MARKETPLACE_TREE_URL,
+  PLUGINS_TREE_URL,
   MAX_JSON_BYTES,
   MCP_SERVER_KEYS,
   NAME_RE,
@@ -332,7 +332,7 @@ export function validatePlugin(repoRoot, dirName) {
     }
   }
   if (!nonEmpty(manifest.homepage) || !manifest.homepage.startsWith("https://")) {
-    error(MF, `"homepage" must be an https:// URL (got ${q(manifest.homepage)}) — for plugins in this repo use ${MARKETPLACE_TREE_URL}/${dirName}`);
+    error(MF, `"homepage" must be an https:// URL (got ${q(manifest.homepage)}) — for plugins in this repo use ${PLUGINS_TREE_URL}/${dirName}`);
   }
   if (!nonEmpty(manifest.license)) {
     error(MF, `"license" must be a non-empty SPDX identifier, e.g. "MIT"${see("manifest-fields")}`);

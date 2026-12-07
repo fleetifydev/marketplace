@@ -1,7 +1,7 @@
 {
   "name": "no-mocks-rule",
   "display_name": "No Mocks Rule",
-  "version": "0.1.3",
+  "version": "0.1.4",
   "description": "System-prompt rule forbidding mocks in integration tests; agents must hit a real test DB.",
   "author": {
     "name": "Fleetify",
@@ -76,6 +76,6 @@
       }
     }
   },
-  "homepage": "https://github.com/fleetifydev/marketplace/tree/main/no-mocks-rule",
+  "homepage": "https://github.com/fleetifydev/plugins/tree/main/no-mocks-rule",
   "license": "MIT"
 }

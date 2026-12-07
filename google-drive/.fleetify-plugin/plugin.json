@@ -1,7 +1,7 @@
 {
   "name": "google-drive",
   "display_name": "Google Drive",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Search and read your Drive files and work on files it creates, through Google's official Drive MCP server.",
   "author": {
     "name": "Fleetify",
@@ -31,6 +31,6 @@
     "prompts": 0,
     "providers": {}
   },
-  "homepage": "https://github.com/fleetifydev/marketplace/tree/main/google-drive",
+  "homepage": "https://github.com/fleetifydev/plugins/tree/main/google-drive",
   "license": "MIT"
 }

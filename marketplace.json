@@ -10,7 +10,7 @@
       "manifest": {
         "name": "aws",
         "display_name": "AWS",
-        "version": "0.1.3",
+        "version": "0.1.4",
         "description": "Inspect AWS resources — EC2, S3, Lambda, IAM — with read-only credentials.",
         "author": {
           "name": "Fleetify",
@@ -52,7 +52,7 @@
           "prompts": 0,
           "providers": {}
         },
-        "homepage": "https://github.com/fleetifydev/marketplace/tree/main/aws",
+        "homepage": "https://github.com/fleetifydev/plugins/tree/main/aws",
         "license": "MIT"
       }
     },
@@ -62,7 +62,7 @@
       "manifest": {
         "name": "brave-search",
         "display_name": "Brave Search",
-        "version": "0.1.3",
+        "version": "0.1.4",
         "description": "Anonymous web + local search via Brave's API. Default goto for grounded research.",
         "author": {
           "name": "Fleetify",
@@ -97,7 +97,7 @@
           "prompts": 0,
           "providers": {}
         },
-        "homepage": "https://github.com/fleetifydev/marketplace/tree/main/brave-search",
+        "homepage": "https://github.com/fleetifydev/plugins/tree/main/brave-search",
         "license": "MIT"
       }
     },
@@ -107,7 +107,7 @@
       "manifest": {
         "name": "cloudflare",
         "display_name": "Cloudflare",
-        "version": "0.1.3",
+        "version": "0.1.4",
         "description": "Manage Workers, KV, R2, DNS records — Cloudflare's official MCP.",
         "author": {
           "name": "Fleetify",
@@ -142,7 +142,7 @@
           "prompts": 0,
           "providers": {}
         },
-        "homepage": "https://github.com/fleetifydev/marketplace/tree/main/cloudflare",
+        "homepage": "https://github.com/fleetifydev/plugins/tree/main/cloudflare",
         "license": "MIT"
       }
     },
@@ -152,7 +152,7 @@
       "manifest": {
         "name": "code-reviewer",
         "display_name": "Code Reviewer",
-        "version": "0.1.3",
+        "version": "0.1.4",
         "description": "Subagent template that audits diffs for safety, style, and missing tests.",
         "author": {
           "name": "Fleetify",
@@ -181,7 +181,7 @@
           "prompts": 0,
           "providers": {}
         },
-        "homepage": "https://github.com/fleetifydev/marketplace/tree/main/code-reviewer",
+        "homepage": "https://github.com/fleetifydev/plugins/tree/main/code-reviewer",
         "license": "MIT"
       }
     },
@@ -191,7 +191,7 @@
       "manifest": {
         "name": "datadog",
         "display_name": "Datadog",
-        "version": "0.1.3",
+        "version": "0.1.4",
         "description": "Query metrics, search logs, browse dashboards from Datadog.",
         "author": {
           "name": "Fleetify",
@@ -234,7 +234,7 @@
           "prompts": 0,
           "providers": {}
         },
-        "homepage": "https://github.com/fleetifydev/marketplace/tree/main/datadog",
+        "homepage": "https://github.com/fleetifydev/plugins/tree/main/datadog",
         "license": "MIT"
       }
     },
@@ -244,7 +244,7 @@
       "manifest": {
         "name": "diff-summarizer",
         "display_name": "Diff Summarizer",
-        "version": "0.1.3",
+        "version": "0.1.4",
         "description": "Skill that turns `git diff` output into a tight PR-ready summary.",
         "author": {
           "name": "Fleetify",
@@ -319,7 +319,7 @@
             }
           }
         },
-        "homepage": "https://github.com/fleetifydev/marketplace/tree/main/diff-summarizer",
+        "homepage": "https://github.com/fleetifydev/plugins/tree/main/diff-summarizer",
         "license": "MIT"
       }
     },
@@ -329,7 +329,7 @@
       "manifest": {
         "name": "discord",
         "display_name": "Discord",
-        "version": "0.1.3",
+        "version": "0.1.4",
         "description": "Bot-level Discord operations: read channels, post messages, manage roles.",
         "author": {
           "name": "Fleetify",
@@ -364,7 +364,7 @@
           "prompts": 0,
           "providers": {}
         },
-        "homepage": "https://github.com/fleetifydev/marketplace/tree/main/discord",
+        "homepage": "https://github.com/fleetifydev/plugins/tree/main/discord",
         "license": "MIT"
       }
     },
@@ -374,7 +374,7 @@
       "manifest": {
         "name": "docker",
         "display_name": "Docker",
-        "version": "0.1.3",
+        "version": "0.1.4",
         "description": "List containers, inspect images, tail logs — local Docker daemon over the socket.",
         "author": {
           "name": "Fleetify",
@@ -403,7 +403,7 @@
           "prompts": 0,
           "providers": {}
         },
-        "homepage": "https://github.com/fleetifydev/marketplace/tree/main/docker",
+        "homepage": "https://github.com/fleetifydev/plugins/tree/main/docker",
         "license": "MIT"
       }
     },
@@ -413,7 +413,7 @@
       "manifest": {
         "name": "fetch",
         "display_name": "Fetch",
-        "version": "0.1.3",
+        "version": "0.1.4",
         "description": "Plain HTTP fetcher: get any URL and return cleaned text, no auth required.",
         "author": {
           "name": "Fleetify",
@@ -442,7 +442,7 @@
           "prompts": 0,
           "providers": {}
         },
-        "homepage": "https://github.com/fleetifydev/marketplace/tree/main/fetch",
+        "homepage": "https://github.com/fleetifydev/plugins/tree/main/fetch",
         "license": "MIT"
       }
     },
@@ -452,7 +452,7 @@
       "manifest": {
         "name": "figma",
         "display_name": "Figma",
-        "version": "0.1.3",
+        "version": "0.1.4",
         "description": "Read frames, components, and design tokens from any Figma file.",
         "author": {
           "name": "Fleetify",
@@ -487,7 +487,7 @@
           "prompts": 0,
           "providers": {}
         },
-        "homepage": "https://github.com/fleetifydev/marketplace/tree/main/figma",
+        "homepage": "https://github.com/fleetifydev/plugins/tree/main/figma",
         "license": "MIT"
       }
     },
@@ -497,7 +497,7 @@
       "manifest": {
         "name": "filesystem",
         "display_name": "Filesystem",
-        "version": "0.1.3",
+        "version": "0.1.4",
         "description": "Read and write files on your local disk with explicit allowed-directory scoping.",
         "author": {
           "name": "Fleetify",
@@ -527,7 +527,7 @@
           "prompts": 0,
           "providers": {}
         },
-        "homepage": "https://github.com/fleetifydev/marketplace/tree/main/filesystem",
+        "homepage": "https://github.com/fleetifydev/plugins/tree/main/filesystem",
         "license": "MIT"
       }
     },
@@ -537,7 +537,7 @@
       "manifest": {
         "name": "git",
         "display_name": "Git",
-        "version": "0.1.3",
+        "version": "0.1.4",
         "description": "Local git operations — diff, log, blame, branch — without leaving chat.",
         "author": {
           "name": "Fleetify",
@@ -566,7 +566,7 @@
           "prompts": 0,
           "providers": {}
         },
-        "homepage": "https://github.com/fleetifydev/marketplace/tree/main/git",
+        "homepage": "https://github.com/fleetifydev/plugins/tree/main/git",
         "license": "MIT"
       }
     },
@@ -576,7 +576,7 @@
       "manifest": {
         "name": "gitlab",
         "display_name": "GitLab",
-        "version": "0.1.3",
+        "version": "0.1.4",
         "description": "Read issues, MRs, pipelines, and code from GitLab projects.",
         "author": {
           "name": "Fleetify",
@@ -614,7 +614,7 @@
           "prompts": 0,
           "providers": {}
         },
-        "homepage": "https://github.com/fleetifydev/marketplace/tree/main/gitlab",
+        "homepage": "https://github.com/fleetifydev/plugins/tree/main/gitlab",
         "license": "MIT"
       }
     },
@@ -624,7 +624,7 @@
       "manifest": {
         "name": "google-maps",
         "display_name": "Google Maps",
-        "version": "0.1.3",
+        "version": "0.1.4",
         "description": "Geocode addresses, get directions, search nearby places.",
         "author": {
           "name": "Fleetify",
@@ -659,7 +659,7 @@
           "prompts": 0,
           "providers": {}
         },
-        "homepage": "https://github.com/fleetifydev/marketplace/tree/main/google-maps",
+        "homepage": "https://github.com/fleetifydev/plugins/tree/main/google-maps",
         "license": "MIT"
       }
     },
@@ -670,7 +670,7 @@
       "manifest": {
         "name": "jira",
         "display_name": "Jira",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "description": "Read + update Jira issues and Confluence pages through Atlassian's official remote MCP.",
         "author": {
           "name": "Fleetify",
@@ -699,7 +699,7 @@
           "prompts": 0,
           "providers": {}
         },
-        "homepage": "https://github.com/fleetifydev/marketplace/tree/main/jira",
+        "homepage": "https://github.com/fleetifydev/plugins/tree/main/jira",
         "license": "MIT"
       }
     },
@@ -709,7 +709,7 @@
       "manifest": {
         "name": "kubernetes",
         "display_name": "Kubernetes",
-        "version": "0.1.3",
+        "version": "0.1.4",
         "description": "Inspect pods, services, deployments via your current kubectl context.",
         "author": {
           "name": "Fleetify",
@@ -738,7 +738,7 @@
           "prompts": 0,
           "providers": {}
         },
-        "homepage": "https://github.com/fleetifydev/marketplace/tree/main/kubernetes",
+        "homepage": "https://github.com/fleetifydev/plugins/tree/main/kubernetes",
         "license": "MIT"
       }
     },
@@ -749,7 +749,7 @@
       "manifest": {
         "name": "linear",
         "display_name": "Linear",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "description": "Browse issues, projects, and cycles. Create + update Linear issues from chat.",
         "author": {
           "name": "Fleetify",
@@ -778,7 +778,7 @@
           "prompts": 0,
           "providers": {}
         },
-        "homepage": "https://github.com/fleetifydev/marketplace/tree/main/linear",
+        "homepage": "https://github.com/fleetifydev/plugins/tree/main/linear",
         "license": "MIT"
       }
     },
@@ -788,7 +788,7 @@
       "manifest": {
         "name": "memory",
         "display_name": "Memory",
-        "version": "0.1.3",
+        "version": "0.1.4",
         "description": "Persistent knowledge-graph memory: entities, relations, and observations across sessions.",
         "author": {
           "name": "Fleetify",
@@ -817,7 +817,7 @@
           "prompts": 0,
           "providers": {}
         },
-        "homepage": "https://github.com/fleetifydev/marketplace/tree/main/memory",
+        "homepage": "https://github.com/fleetifydev/plugins/tree/main/memory",
         "license": "MIT"
       }
     },
@@ -827,7 +827,7 @@
       "manifest": {
         "name": "mongodb",
         "display_name": "MongoDB",
-        "version": "0.1.3",
+        "version": "0.1.4",
         "description": "Connect to MongoDB clusters: list collections, run aggregations, inspect indexes.",
         "author": {
           "name": "Fleetify",
@@ -861,7 +861,7 @@
           "prompts": 0,
           "providers": {}
         },
-        "homepage": "https://github.com/fleetifydev/marketplace/tree/main/mongodb",
+        "homepage": "https://github.com/fleetifydev/plugins/tree/main/mongodb",
         "license": "MIT"
       }
     },
@@ -872,7 +872,7 @@
       "manifest": {
         "name": "neon",
         "display_name": "Neon",
-        "version": "0.1.3",
+        "version": "0.1.4",
         "description": "Manage Neon serverless Postgres — projects, branches, and SQL over Neon's hosted remote MCP.",
         "author": {
           "name": "Fleetify",
@@ -902,7 +902,7 @@
           "prompts": 0,
           "providers": {}
         },
-        "homepage": "https://github.com/fleetifydev/marketplace/tree/main/neon",
+        "homepage": "https://github.com/fleetifydev/plugins/tree/main/neon",
         "license": "MIT"
       }
     },
@@ -912,7 +912,7 @@
       "manifest": {
         "name": "no-mocks-rule",
         "display_name": "No Mocks Rule",
-        "version": "0.1.3",
+        "version": "0.1.4",
         "description": "System-prompt rule forbidding mocks in integration tests; agents must hit a real test DB.",
         "author": {
           "name": "Fleetify",
@@ -987,7 +987,7 @@
             }
           }
         },
-        "homepage": "https://github.com/fleetifydev/marketplace/tree/main/no-mocks-rule",
+        "homepage": "https://github.com/fleetifydev/plugins/tree/main/no-mocks-rule",
         "license": "MIT"
       }
     },
@@ -998,7 +998,7 @@
       "manifest": {
         "name": "notion",
         "display_name": "Notion",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "description": "Read + write Notion pages, databases, and blocks straight from chat.",
         "author": {
           "name": "Fleetify",
@@ -1027,7 +1027,7 @@
           "prompts": 0,
           "providers": {}
         },
-        "homepage": "https://github.com/fleetifydev/marketplace/tree/main/notion",
+        "homepage": "https://github.com/fleetifydev/plugins/tree/main/notion",
         "license": "MIT"
       }
     },
@@ -1037,7 +1037,7 @@
       "manifest": {
         "name": "perplexity",
         "display_name": "Perplexity",
-        "version": "0.1.3",
+        "version": "0.1.4",
         "description": "Perplexity Sonar API — multi-step web answers with inline citations.",
         "author": {
           "name": "Fleetify",
@@ -1072,7 +1072,7 @@
           "prompts": 0,
           "providers": {}
         },
-        "homepage": "https://github.com/fleetifydev/marketplace/tree/main/perplexity",
+        "homepage": "https://github.com/fleetifydev/plugins/tree/main/perplexity",
         "license": "MIT"
       }
     },
@@ -1082,7 +1082,7 @@
       "manifest": {
         "name": "pinecone",
         "display_name": "Pinecone",
-        "version": "0.1.3",
+        "version": "0.1.4",
         "description": "Pinecone vector DB — query, upsert, manage indexes.",
         "author": {
           "name": "Fleetify",
@@ -1121,7 +1121,7 @@
           "prompts": 0,
           "providers": {}
         },
-        "homepage": "https://github.com/fleetifydev/marketplace/tree/main/pinecone",
+        "homepage": "https://github.com/fleetifydev/plugins/tree/main/pinecone",
         "license": "MIT"
       }
     },
@@ -1131,7 +1131,7 @@
       "manifest": {
         "name": "playwright",
         "display_name": "Playwright",
-        "version": "0.1.3",
+        "version": "0.1.4",
         "description": "Cross-browser automation (Chromium / Firefox / WebKit) for tests and scraping.",
         "author": {
           "name": "Fleetify",
@@ -1160,7 +1160,7 @@
           "prompts": 0,
           "providers": {}
         },
-        "homepage": "https://github.com/fleetifydev/marketplace/tree/main/playwright",
+        "homepage": "https://github.com/fleetifydev/plugins/tree/main/playwright",
         "license": "MIT"
       }
     },
@@ -1170,7 +1170,7 @@
       "manifest": {
         "name": "postgres",
         "display_name": "PostgreSQL",
-        "version": "0.1.3",
+        "version": "0.1.4",
         "description": "Query, inspect schemas, run EXPLAIN — read-only Postgres MCP.",
         "author": {
           "name": "Fleetify",
@@ -1206,7 +1206,7 @@
           "prompts": 0,
           "providers": {}
         },
-        "homepage": "https://github.com/fleetifydev/marketplace/tree/main/postgres",
+        "homepage": "https://github.com/fleetifydev/plugins/tree/main/postgres",
         "license": "MIT"
       }
     },
@@ -1216,7 +1216,7 @@
       "manifest": {
         "name": "puppeteer",
         "display_name": "Puppeteer",
-        "version": "0.1.3",
+        "version": "0.1.4",
         "description": "Headless-Chrome browser control: navigate, click, screenshot, extract text.",
         "author": {
           "name": "Fleetify",
@@ -1245,7 +1245,7 @@
           "prompts": 0,
           "providers": {}
         },
-        "homepage": "https://github.com/fleetifydev/marketplace/tree/main/puppeteer",
+        "homepage": "https://github.com/fleetifydev/plugins/tree/main/puppeteer",
         "license": "MIT"
       }
     },
@@ -1255,7 +1255,7 @@
       "manifest": {
         "name": "redis",
         "display_name": "Redis",
-        "version": "0.1.3",
+        "version": "0.1.4",
         "description": "Read-only Redis client: keys, hashes, lists, sorted-sets inspection.",
         "author": {
           "name": "Fleetify",
@@ -1289,7 +1289,7 @@
           "prompts": 0,
           "providers": {}
         },
-        "homepage": "https://github.com/fleetifydev/marketplace/tree/main/redis",
+        "homepage": "https://github.com/fleetifydev/plugins/tree/main/redis",
         "license": "MIT"
       }
     },
@@ -1299,7 +1299,7 @@
       "manifest": {
         "name": "sendgrid",
         "display_name": "SendGrid",
-        "version": "0.1.3",
+        "version": "0.1.4",
         "description": "Send transactional + marketing email via SendGrid.",
         "author": {
           "name": "Fleetify",
@@ -1334,7 +1334,7 @@
           "prompts": 0,
           "providers": {}
         },
-        "homepage": "https://github.com/fleetifydev/marketplace/tree/main/sendgrid",
+        "homepage": "https://github.com/fleetifydev/plugins/tree/main/sendgrid",
         "license": "MIT"
       }
     },
@@ -1345,7 +1345,7 @@
       "manifest": {
         "name": "sentry",
         "display_name": "Sentry",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "description": "Browse error groups, fetch stack traces, triage issues from Sentry.",
         "author": {
           "name": "Fleetify",
@@ -1374,7 +1374,7 @@
           "prompts": 0,
           "providers": {}
         },
-        "homepage": "https://github.com/fleetifydev/marketplace/tree/main/sentry",
+        "homepage": "https://github.com/fleetifydev/plugins/tree/main/sentry",
         "license": "MIT"
       }
     },
@@ -1384,7 +1384,7 @@
       "manifest": {
         "name": "sequential-thinking",
         "display_name": "Sequential Thinking",
-        "version": "0.1.3",
+        "version": "0.1.4",
         "description": "MCP server that prompts the agent to break a problem into numbered steps and revise mid-flight.",
         "author": {
           "name": "Fleetify",
@@ -1413,7 +1413,7 @@
           "prompts": 0,
           "providers": {}
         },
-        "homepage": "https://github.com/fleetifydev/marketplace/tree/main/sequential-thinking",
+        "homepage": "https://github.com/fleetifydev/plugins/tree/main/sequential-thinking",
         "license": "MIT"
       }
     },
@@ -1423,7 +1423,7 @@
       "manifest": {
         "name": "slack",
         "display_name": "Slack",
-        "version": "0.1.3",
+        "version": "0.1.4",
         "description": "Read channel history, post messages, manage Slack from any agent.",
         "author": {
           "name": "Fleetify",
@@ -1463,7 +1463,7 @@
           "prompts": 0,
           "providers": {}
         },
-        "homepage": "https://github.com/fleetifydev/marketplace/tree/main/slack",
+        "homepage": "https://github.com/fleetifydev/plugins/tree/main/slack",
         "license": "MIT"
       }
     },
@@ -1473,7 +1473,7 @@
       "manifest": {
         "name": "snowflake",
         "display_name": "Snowflake",
-        "version": "0.1.3",
+        "version": "0.1.4",
         "description": "Run SQL against Snowflake warehouses, inspect schemas and warehouses.",
         "author": {
           "name": "Fleetify",
@@ -1515,7 +1515,7 @@
           "prompts": 0,
           "providers": {}
         },
-        "homepage": "https://github.com/fleetifydev/marketplace/tree/main/snowflake",
+        "homepage": "https://github.com/fleetifydev/plugins/tree/main/snowflake",
         "license": "MIT"
       }
     },
@@ -1525,7 +1525,7 @@
       "manifest": {
         "name": "sqlite",
         "display_name": "SQLite",
-        "version": "0.1.3",
+        "version": "0.1.4",
         "description": "Local SQLite client: query schemas, run SELECT, inspect indexes.",
         "author": {
           "name": "Fleetify",
@@ -1559,7 +1559,7 @@
           "prompts": 0,
           "providers": {}
         },
-        "homepage": "https://github.com/fleetifydev/marketplace/tree/main/sqlite",
+        "homepage": "https://github.com/fleetifydev/plugins/tree/main/sqlite",
         "license": "MIT"
       }
     },
@@ -1569,7 +1569,7 @@
       "manifest": {
         "name": "stripe",
         "display_name": "Stripe",
-        "version": "0.1.3",
+        "version": "0.1.4",
         "description": "Read customers, charges, subscriptions; issue refunds and create payment links.",
         "author": {
           "name": "Fleetify",
@@ -1604,7 +1604,7 @@
           "prompts": 0,
           "providers": {}
         },
-        "homepage": "https://github.com/fleetifydev/marketplace/tree/main/stripe",
+        "homepage": "https://github.com/fleetifydev/plugins/tree/main/stripe",
         "license": "MIT"
       }
     },
@@ -1614,7 +1614,7 @@
       "manifest": {
         "name": "supabase",
         "display_name": "Supabase",
-        "version": "0.1.3",
+        "version": "0.1.4",
         "description": "Query tables, manage auth, inspect storage buckets on Supabase projects.",
         "author": {
           "name": "Fleetify",
@@ -1654,7 +1654,7 @@
           "prompts": 0,
           "providers": {}
         },
-        "homepage": "https://github.com/fleetifydev/marketplace/tree/main/supabase",
+        "homepage": "https://github.com/fleetifydev/plugins/tree/main/supabase",
         "license": "MIT"
       }
     },
@@ -1664,7 +1664,7 @@
       "manifest": {
         "name": "tavily",
         "display_name": "Tavily",
-        "version": "0.1.3",
+        "version": "0.1.4",
         "description": "LLM-tuned search API: clean snippets, recency-ranked, cite-able.",
         "author": {
           "name": "Fleetify",
@@ -1699,7 +1699,7 @@
           "prompts": 0,
           "providers": {}
         },
-        "homepage": "https://github.com/fleetifydev/marketplace/tree/main/tavily",
+        "homepage": "https://github.com/fleetifydev/plugins/tree/main/tavily",
         "license": "MIT"
       }
     },
@@ -1709,7 +1709,7 @@
       "manifest": {
         "name": "twilio",
         "display_name": "Twilio",
-        "version": "0.1.3",
+        "version": "0.1.4",
         "description": "Send SMS, place voice calls, manage Twilio phone numbers.",
         "author": {
           "name": "Fleetify",
@@ -1747,7 +1747,7 @@
           "prompts": 0,
           "providers": {}
         },
-        "homepage": "https://github.com/fleetifydev/marketplace/tree/main/twilio",
+        "homepage": "https://github.com/fleetifydev/plugins/tree/main/twilio",
         "license": "MIT"
       }
     },
@@ -1757,7 +1757,7 @@
       "manifest": {
         "name": "vercel",
         "display_name": "Vercel",
-        "version": "0.1.3",
+        "version": "0.1.4",
         "description": "List deployments, inspect builds, fetch logs from your Vercel projects.",
         "author": {
           "name": "Fleetify",
@@ -1792,7 +1792,7 @@
           "prompts": 0,
           "providers": {}
         },
-        "homepage": "https://github.com/fleetifydev/marketplace/tree/main/vercel",
+        "homepage": "https://github.com/fleetifydev/plugins/tree/main/vercel",
         "license": "MIT"
       }
     },
@@ -1802,7 +1802,7 @@
       "manifest": {
         "name": "weaviate",
         "display_name": "Weaviate",
-        "version": "0.1.3",
+        "version": "0.1.4",
         "description": "Weaviate vector DB — hybrid search, generative modules, semantic queries.",
         "author": {
           "name": "Fleetify",
@@ -1840,7 +1840,7 @@
           "prompts": 0,
           "providers": {}
         },
-        "homepage": "https://github.com/fleetifydev/marketplace/tree/main/weaviate",
+        "homepage": "https://github.com/fleetifydev/plugins/tree/main/weaviate",
         "license": "MIT"
       }
     }

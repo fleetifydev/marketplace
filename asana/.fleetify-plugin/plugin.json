@@ -1,7 +1,7 @@
 {
   "name": "asana",
   "display_name": "Asana",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Tasks, projects and goals in Asana, through Asana's official MCP server.",
   "author": {
     "name": "Fleetify",
@@ -31,6 +31,6 @@
     "prompts": 0,
     "providers": {}
   },
-  "homepage": "https://github.com/fleetifydev/marketplace/tree/main/asana",
+  "homepage": "https://github.com/fleetifydev/plugins/tree/main/asana",
   "license": "MIT"
 }

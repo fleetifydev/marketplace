@@ -1,7 +1,7 @@
 {
   "name": "github",
   "display_name": "GitHub",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Issues, pull requests, code and repositories, through GitHub's official MCP server.",
   "author": {
     "name": "Fleetify",
@@ -32,6 +32,6 @@
     "prompts": 0,
     "providers": {}
   },
-  "homepage": "https://github.com/fleetifydev/marketplace/tree/main/github",
+  "homepage": "https://github.com/fleetifydev/plugins/tree/main/github",
   "license": "MIT"
 }

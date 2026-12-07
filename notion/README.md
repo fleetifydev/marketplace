@@ -6,4 +6,4 @@ Connects to Notion's official remote MCP server at `https://mcp.notion.com/mcp`.
 
 ## Install
 
-Use Fleet's Marketplace and click **Get** on the Notion card.
+In Fleet, open **Plugins** and click **Get** on the Notion card.

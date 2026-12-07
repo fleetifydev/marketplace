@@ -1,7 +1,7 @@
 {
   "name": "slack",
   "display_name": "Slack",
-  "version": "0.1.3",
+  "version": "0.1.4",
   "description": "Read channel history, post messages, manage Slack from any agent.",
   "author": {
     "name": "Fleetify",
@@ -41,6 +41,6 @@
     "prompts": 0,
     "providers": {}
   },
-  "homepage": "https://github.com/fleetifydev/marketplace/tree/main/slack",
+  "homepage": "https://github.com/fleetifydev/plugins/tree/main/slack",
   "license": "MIT"
 }

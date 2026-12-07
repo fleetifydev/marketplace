@@ -32,6 +32,6 @@ test("readJson reports an unreadable file with the file path", (t) => {
   assert.throws(() => readJson(path.join(root, "missing.json")), /cannot read .*missing\.json/);
 });
 
-// The real catalog is checked by CI's own `build-marketplace.mjs --check`
+// The real catalog is checked by CI's own `build-catalog.mjs --check`
 // step; unit tests stay hermetic so a plugin problem never shows up as a
 // "tooling tests" failure.

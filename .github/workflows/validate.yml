@@ -21,9 +21,9 @@ jobs:
           node-version: '22'
       # Every check runs even when an earlier one fails, so contributors see
       # all problems (and the validator's inline annotations) in one run.
-      - name: Validate plugins + marketplace.json in sync
+      - name: Validate plugins + catalogs in sync
         if: ${{ !cancelled() }}
-        run: node scripts/build-marketplace.mjs --check
+        run: node scripts/build-catalog.mjs --check
       - name: Changed plugins bumped version + updated CHANGELOG
         if: ${{ !cancelled() && github.event_name == 'pull_request' }}
         env:

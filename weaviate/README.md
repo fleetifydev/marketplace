@@ -4,4 +4,4 @@ Weaviate vector DB — hybrid search, generative modules, semantic queries.
 
 ## Install
 
-Use Fleet's Marketplace and click **Get** on the Weaviate card.
+In Fleet, open **Plugins** and click **Get** on the Weaviate card.

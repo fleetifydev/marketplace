@@ -46,7 +46,7 @@ const TOOLING_ROOT_FILES = new Set([
   ".node-version", "package.json", "package-lock.json", "Makefile", "justfile",
 ]);
 /** Generated, and verified by CI. */
-const IGNORED_ROOT_FILES = new Set(["marketplace.json"]);
+const IGNORED_ROOT_FILES = new Set(["plugins.json", "marketplace.json"]);
 
 function git(cwd, args, maxBuffer = 64 * 1024 * 1024) {
   return execFileSync("git", args, { cwd, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"], maxBuffer });

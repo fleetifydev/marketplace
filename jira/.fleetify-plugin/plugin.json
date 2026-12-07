@@ -1,7 +1,7 @@
 {
   "name": "jira",
   "display_name": "Jira",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Read + update Jira issues and Confluence pages through Atlassian's official remote MCP.",
   "author": {
     "name": "Fleetify",
@@ -30,6 +30,6 @@
     "prompts": 0,
     "providers": {}
   },
-  "homepage": "https://github.com/fleetifydev/marketplace/tree/main/jira",
+  "homepage": "https://github.com/fleetifydev/plugins/tree/main/jira",
   "license": "MIT"
 }

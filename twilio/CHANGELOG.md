@@ -3,6 +3,11 @@
 All notable changes to this plugin are documented in this file.
 Format: [Keep a Changelog](https://keepachangelog.com/). Versioning: [SemVer](https://semver.org/).
 
+## [0.1.4] - 2026-12-07
+
+### Changed
+- The repository is now fleetifydev/plugins: the homepage points there, and the install steps name Fleet's Plugins page.
+
 ## [0.1.3] - 2026-11-26
 
 ### Fixed

@@ -1,7 +1,7 @@
 {
   "name": "linear",
   "display_name": "Linear",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Browse issues, projects, and cycles. Create + update Linear issues from chat.",
   "author": {
     "name": "Fleetify",
@@ -30,6 +30,6 @@
     "prompts": 0,
     "providers": {}
   },
-  "homepage": "https://github.com/fleetifydev/marketplace/tree/main/linear",
+  "homepage": "https://github.com/fleetifydev/plugins/tree/main/linear",
   "license": "MIT"
 }

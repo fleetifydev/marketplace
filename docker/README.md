@@ -4,4 +4,4 @@ List containers, inspect images, tail logs — local Docker daemon over the sock
 
 ## Install
 
-Use Fleet's Marketplace and click **Get** on the Docker card.
+In Fleet, open **Plugins** and click **Get** on the Docker card.

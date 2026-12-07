@@ -6,4 +6,4 @@ Connects to Atlassian's official remote MCP server at `https://mcp.atlassian.com
 
 ## Install
 
-Use Fleet's Marketplace and click **Get** on the Jira card.
+In Fleet, open **Plugins** and click **Get** on the Jira card.

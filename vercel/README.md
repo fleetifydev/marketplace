@@ -4,4 +4,4 @@ List deployments, inspect builds, fetch logs from your Vercel projects.
 
 ## Install
 
-Use Fleet's Marketplace and click **Get** on the Vercel card.
+In Fleet, open **Plugins** and click **Get** on the Vercel card.

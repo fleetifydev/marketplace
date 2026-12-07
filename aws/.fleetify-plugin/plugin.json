@@ -1,7 +1,7 @@
 {
   "name": "aws",
   "display_name": "AWS",
-  "version": "0.1.3",
+  "version": "0.1.4",
   "description": "Inspect AWS resources — EC2, S3, Lambda, IAM — with read-only credentials.",
   "author": {
     "name": "Fleetify",
@@ -43,6 +43,6 @@
     "prompts": 0,
     "providers": {}
   },
-  "homepage": "https://github.com/fleetifydev/marketplace/tree/main/aws",
+  "homepage": "https://github.com/fleetifydev/plugins/tree/main/aws",
   "license": "MIT"
 }

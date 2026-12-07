@@ -6,4 +6,4 @@ Connects to Neon's official remote MCP at `https://mcp.neon.tech/mcp`. Auth is h
 
 ## Install
 
-Use Fleet's Marketplace and click **Get** on the Neon card.
+In Fleet, open **Plugins** and click **Get** on the Neon card.

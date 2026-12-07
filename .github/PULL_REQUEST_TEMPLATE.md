@@ -30,7 +30,7 @@ Delete this section otherwise.
 ## Checklist
 
 - [ ] The plugin meets the [acceptance criteria](https://github.com/fleetifydev/plugins/blob/main/CONTRIBUTING.md#what-we-accept)
-- [ ] I ran `node scripts/build-marketplace.mjs` (no errors) and committed the regenerated `marketplace.json`
+- [ ] I ran `node scripts/build-catalog.mjs` (no errors) and committed the regenerated catalogs (`plugins.json` and the legacy `marketplace.json`)
 - [ ] Every plugin I changed has a bumped `version` and a matching `CHANGELOG.md` section
 - [ ] No tokens, secrets or personal data are committed
 - [ ] Tested in Fleet (optional; say how below)

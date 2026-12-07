@@ -1,5 +1,5 @@
 /**
- * constants.mjs — the single source of truth for marketplace rules.
+ * constants.mjs — the single source of truth for the catalog's rules.
  *
  * Provider ids, vendor dirs, and fan-out order mirror the Fleet app's plugin
  * installer. When the app adds a provider or component type, update this file
@@ -66,7 +66,7 @@ export const ALLOWED_TAGS = Object.freeze(["productivity", "infrastructure", "da
 /** Launchers allowed for `stdio` MCP servers (npm and PyPI packages). */
 export const ALLOWED_STDIO_COMMANDS = Object.freeze(["npx", "uvx"]);
 
-/** MCP transports the marketplace accepts. */
+/** MCP transports the catalog accepts. */
 export const ALLOWED_TRANSPORTS = Object.freeze(["stdio", "http"]);
 
 /**
@@ -95,8 +95,8 @@ export const V2_SERVER_KEYS = Object.freeze(["auth", "description"]);
 /**
  * The first Fleet version that understands the v2 server keys: a remote
  * server signed in through a built-in provider (`auth`), and `description`.
- * Plugins that require it are listed only in `marketplace.v2.json`, which
- * that version reads; older versions keep reading `marketplace.json`.
+ * Plugins that require it are listed only in `plugins.json`, which
+ * that version reads; older versions keep reading the legacy `marketplace.json`.
  */
 export const V2_MIN_FLEETIFY_VERSION = "0.5.0";
 
@@ -153,7 +153,7 @@ export const SCAFFOLD_MARKER = "TODO(new-plugin)";
 export const REFERENCE_DOC_URL =
   "https://github.com/fleetifydev/plugins/blob/main/docs/plugin-reference.md";
 
-export const MARKETPLACE_TREE_URL = "https://github.com/fleetifydev/marketplace/tree/main";
+export const PLUGINS_TREE_URL = "https://github.com/fleetifydev/plugins/tree/main";
 
 /** Top-level directory names that are never plugins. */
 export const IGNORED_DIRS = new Set([".git", "scripts", "node_modules", "docs"]);

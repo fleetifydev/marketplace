@@ -6,4 +6,4 @@ Connects to Sentry's official remote MCP server at `https://mcp.sentry.dev/mcp`.
 
 ## Install
 
-Use Fleet's Marketplace and click **Get** on the Sentry card.
+In Fleet, open **Plugins** and click **Get** on the Sentry card.

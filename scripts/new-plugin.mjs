@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * new-plugin.mjs — scaffold a new plugin folder that follows the marketplace
+ * new-plugin.mjs — scaffold a new plugin folder that follows the catalog's
  * contract (see docs/plugin-reference.md).
  *
  * Usage:
@@ -10,10 +10,10 @@
  *
  * Missing metadata is prompted for in an interactive terminal; otherwise it is
  * left as a `TODO(new-plugin)` placeholder. Every placeholder fails
- * `node scripts/build-marketplace.mjs` until it is replaced, so nothing
+ * `node scripts/build-catalog.mjs` until it is replaced, so nothing
  * half-finished can be merged by accident.
  *
- * Never touches marketplace.json or marketplace.v2.json. No third-party dependencies.
+ * Never touches the catalogs (plugins.json, marketplace.json). No third-party dependencies.
  */
 
 import fs from "node:fs";
@@ -23,7 +23,7 @@ import { createInterface } from "node:readline/promises";
 import {
   COMPONENT_PROVIDERS,
   MANIFEST_SUBPATH,
-  MARKETPLACE_TREE_URL,
+  PLUGINS_TREE_URL,
   NAME_RE,
   PROVIDER_SETS,
   SCAFFOLD_MARKER as TODO,
@@ -57,7 +57,7 @@ ${TODO}: link the source repository of the MCP server, skill or template, and it
 
 ## Install
 
-Use Fleet's Marketplace and click **Get** on the ${displayName} card.
+In Fleet, open **Plugins** and click **Get** on the ${displayName} card.
 `;
 }
 
@@ -108,7 +108,7 @@ export function scaffoldPlugin({ root, name, type, displayName, description, aut
     icon: "https://api.iconify.design/mdi/puzzle-outline.svg",
     requires_secrets: [],
     declares: { mcp_servers: 0, templates: 0, workflows: 0, prompts: 0, providers: {} },
-    homepage: `${MARKETPLACE_TREE_URL}/${name}`,
+    homepage: `${PLUGINS_TREE_URL}/${name}`,
     license: "MIT",
   };
 
@@ -242,9 +242,9 @@ async function main() {
   console.log(`
 Next steps:
   1. Replace every ${TODO} placeholder (see docs/plugin-reference.md).
-  2. Run: node scripts/build-marketplace.mjs
+  2. Run: node scripts/build-catalog.mjs
   3. Optional: test the plugin in Fleet (see CONTRIBUTING.md, "Test in Fleet").
-  4. Commit the plugin folder, marketplace.json and marketplace.v2.json, then open a pull request.`);
+  4. Commit the plugin folder and the regenerated catalogs, then open a pull request.`);
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {

@@ -6,4 +6,4 @@ Connects to Linear's official remote MCP server at `https://mcp.linear.app/mcp`.
 
 ## Install
 
-Use Fleet's Marketplace and click **Get** on the Linear card.
+In Fleet, open **Plugins** and click **Get** on the Linear card.
