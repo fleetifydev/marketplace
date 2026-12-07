@@ -7,3 +7,5 @@ Connects to Sentry's official remote MCP server at `https://mcp.sentry.dev/mcp`.
 ## Install
 
 In Fleet, open **Plugins**, click **Get** on the Sentry card (under Connectors), then **Connect**.
+
+With Fleet before 0.5.0, add it the same way and sign in from **Settings → MCP** (**Authenticate**) instead.

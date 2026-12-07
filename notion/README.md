@@ -7,3 +7,5 @@ Connects to Notion's official remote MCP server at `https://mcp.notion.com/mcp`.
 ## Install
 
 In Fleet, open **Plugins**, click **Get** on the Notion card (under Connectors), then **Connect**.
+
+With Fleet before 0.5.0, add it the same way and sign in from **Settings → MCP** (**Authenticate**) instead.

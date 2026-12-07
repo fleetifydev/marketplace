@@ -7,3 +7,5 @@ Connects to Linear's official remote MCP server at `https://mcp.linear.app/mcp`.
 ## Install
 
 In Fleet, open **Plugins**, click **Get** on the Linear card (under Connectors), then **Connect**.
+
+With Fleet before 0.5.0, add it the same way and sign in from **Settings → MCP** (**Authenticate**) instead.
