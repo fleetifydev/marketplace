@@ -1,4 +1,4 @@
-# Fleetify Marketplace
+# Fleetify Plugins
 
 The official Fleet plugin catalog. Every plugin here ships as a sub-
 directory with a `.fleetify-plugin/plugin.json` manifest. The top-level
@@ -75,10 +75,10 @@ You don't need this repo to be the source of your plugins — any
 public GitHub repo with the same shape (a top-level
 `marketplace.json`, or a single `.fleetify-plugin/plugin.json` for a
 one-plugin marketplace) works. In Fleet desktop:
-**Sources → + Add Marketplace → paste your repo URL.** Fleet reads the
+**Plugins → Sources → Add source → paste your repo URL.** Fleet reads the
 repo's **default branch**.
 
-Private team marketplaces follow the same recipe — host the repo
+Private team catalogs follow the same recipe — host the repo
 inside your org, share the URL with your team, and every member adds
 it as their own source. No central registration step, no Fleet-side
 gatekeeping.

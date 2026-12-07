@@ -79,6 +79,22 @@ function serialize(doc) {
   return `${JSON.stringify(doc, null, 2)}\n`;
 }
 
+/**
+ * Whether the plugin in `root/dir` is a connector: one of its servers is a
+ * vendor's remote (`http`) server, which the user signs in to with Connect
+ * in Fleet. Fleet lists connectors in their own section.
+ * @param {string} root
+ * @param {string} dir
+ */
+function isConnector(root, dir) {
+  try {
+    const mcp = JSON.parse(fs.readFileSync(path.join(root, dir, "mcp.json"), "utf8"));
+    return Object.values(mcp.mcpServers ?? {}).some((s) => s && s.type === "http");
+  } catch {
+    return false;
+  }
+}
+
 function main() {
   const args = process.argv.slice(2);
   const unknown = args.filter((a) => a !== "--check" && a !== "--write");
@@ -110,6 +126,7 @@ function main() {
   const { partners, issues: partnerIssues } = loadPartners(REPO_ROOT);
   issues.push(...partnerIssues);
   const partnerManifests = new Map();
+  const partnerConnectors = new Set();
   for (const partner of partners) {
     if (pluginDirs.includes(partner.name)) {
       issues.push({ level: "error", file: PARTNERS_FILE, message: `"${partner.name}" is also a plugin folder in this repo` });
@@ -126,6 +143,7 @@ function main() {
       const result = validatePlugin(tmp, partner.name);
       issues.push(...result.issues.map((i) => ({ ...i, file: `${PARTNERS_FILE} → ${partner.name}/${i.file ?? ""}`.replace(/\/$/, "") })));
       if (result.manifest) partnerManifests.set(partner.name, result.manifest);
+      if (isConnector(tmp, partner.name)) partnerConnectors.add(partner.name);
       servers.push({ dir: partner.name, serverIds: result.serverIds });
     } finally {
       fs.rmSync(tmp, { recursive: true, force: true });
@@ -157,6 +175,7 @@ function main() {
   const plugins = pluginDirs.map((dir) => ({
     path: dir,
     featured: featuredSet.has(dir),
+    ...(isConnector(REPO_ROOT, dir) ? { connector: true } : {}),
     manifest: manifests.get(dir),
   }));
 
@@ -173,6 +192,7 @@ function main() {
     .map((p) => ({
       path: p.name,
       featured: featuredSet.has(p.name),
+      ...(partnerConnectors.has(p.name) ? { connector: true } : {}),
       manifest: partnerManifests.get(p.name),
       remote: { repo: p.repo, path: p.path, sha: p.sha },
     }));

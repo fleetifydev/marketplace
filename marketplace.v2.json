@@ -1,12 +1,13 @@
 {
   "name": "Fleetify Official",
   "description": "Curated plugins by the Fleetify team. Browse, install, and configure standard integrations for every Fleet session.",
-  "homepage": "https://github.com/fleetifydev/marketplace",
+  "homepage": "https://github.com/fleetifydev/plugins",
   "icon": "icon.png",
   "plugins": [
     {
       "path": "asana",
       "featured": false,
+      "connector": true,
       "manifest": {
         "name": "asana",
         "display_name": "Asana",
@@ -613,6 +614,7 @@
     {
       "path": "github",
       "featured": true,
+      "connector": true,
       "manifest": {
         "name": "github",
         "display_name": "GitHub",
@@ -702,6 +704,7 @@
     {
       "path": "gmail",
       "featured": false,
+      "connector": true,
       "manifest": {
         "name": "gmail",
         "display_name": "Gmail",
@@ -742,6 +745,7 @@
     {
       "path": "google-calendar",
       "featured": false,
+      "connector": true,
       "manifest": {
         "name": "google-calendar",
         "display_name": "Google Calendar",
@@ -782,6 +786,7 @@
     {
       "path": "google-drive",
       "featured": false,
+      "connector": true,
       "manifest": {
         "name": "google-drive",
         "display_name": "Google Drive",
@@ -867,6 +872,7 @@
     {
       "path": "jira",
       "featured": false,
+      "connector": true,
       "manifest": {
         "name": "jira",
         "display_name": "Jira",
@@ -945,6 +951,7 @@
     {
       "path": "linear",
       "featured": true,
+      "connector": true,
       "manifest": {
         "name": "linear",
         "display_name": "Linear",
@@ -1067,6 +1074,7 @@
     {
       "path": "neon",
       "featured": false,
+      "connector": true,
       "manifest": {
         "name": "neon",
         "display_name": "Neon",
@@ -1192,6 +1200,7 @@
     {
       "path": "notion",
       "featured": true,
+      "connector": true,
       "manifest": {
         "name": "notion",
         "display_name": "Notion",
@@ -1538,6 +1547,7 @@
     {
       "path": "sentry",
       "featured": false,
+      "connector": true,
       "manifest": {
         "name": "sentry",
         "display_name": "Sentry",

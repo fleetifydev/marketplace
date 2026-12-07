@@ -221,6 +221,11 @@ which Fleet does from **0.5.0** on. A plugin that uses either must set
   `min_fleetify_version` of 0.5.0 or later), so a plugin that needs the new
   keys never reaches an app that would pass them to its agents.
 
+The build marks a plugin as a connector (`"connector": true` in both
+catalogs) when one of its servers is a vendor's remote `http` server, which
+the user signs in to with Connect. Fleet lists connectors in their own
+section; nothing in the plugin sets it.
+
 Commit both; CI checks that both are in sync.
 - **Placeholders:**
   - `${secret:KEY}` is replaced with a secret the user enters at install. See

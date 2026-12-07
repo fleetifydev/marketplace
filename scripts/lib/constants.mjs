@@ -151,7 +151,7 @@ export const SECRET_KEY_RE = /^[A-Z][A-Z0-9_]*$/;
 export const SCAFFOLD_MARKER = "TODO(new-plugin)";
 
 export const REFERENCE_DOC_URL =
-  "https://github.com/fleetifydev/marketplace/blob/main/docs/plugin-reference.md";
+  "https://github.com/fleetifydev/plugins/blob/main/docs/plugin-reference.md";
 
 export const MARKETPLACE_TREE_URL = "https://github.com/fleetifydev/marketplace/tree/main";
 

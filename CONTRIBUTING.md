@@ -1,4 +1,4 @@
-# Contributing to the Fleetify Marketplace
+# Contributing to Fleetify Plugins
 
 Thanks for helping grow the Fleet plugin catalog. This guide covers adding a
 new plugin or improving an existing one: what we accept, how to check your
@@ -18,7 +18,7 @@ locally, so most problems surface before you open the PR.
 - **Improvements to existing plugins:** fixes, new capabilities, support for
   more agents, better docs or metadata.
 - **Bug reports and plugin proposals,** through the
-  [issue forms](https://github.com/fleetifydev/marketplace/issues/new/choose).
+  [issue forms](https://github.com/fleetifydev/plugins/issues/new/choose).
 - **Fixes to the docs and tooling** in this repo.
 
 ## What we accept
@@ -60,11 +60,11 @@ automatically.
 
 ## Before you start
 
-- Search [existing issues](https://github.com/fleetifydev/marketplace/issues)
-  and [pull requests](https://github.com/fleetifydev/marketplace/pulls) to avoid
+- Search [existing issues](https://github.com/fleetifydev/plugins/issues)
+  and [pull requests](https://github.com/fleetifydev/plugins/pulls) to avoid
   duplicate work.
 - **New plugin?** Opening a
-  [New plugin proposal](https://github.com/fleetifydev/marketplace/issues/new?template=new_plugin.yml)
+  [New plugin proposal](https://github.com/fleetifydev/plugins/issues/new?template=new_plugin.yml)
   first is recommended but not required. A maintainer can confirm it fits
   before you spend time on it.
 - Small fixes, such as a typo or a broken link, can go straight to a pull
@@ -76,10 +76,10 @@ You need [Node.js](https://nodejs.org/) 22 or newer and Git. There are no
 dependencies to install.
 
 ```bash
-# Fork https://github.com/fleetifydev/marketplace on GitHub, then:
-git clone https://github.com/<you>/marketplace.git
-cd marketplace
-git remote add upstream https://github.com/fleetifydev/marketplace.git
+# Fork https://github.com/fleetifydev/plugins on GitHub, then:
+git clone https://github.com/<you>/plugins.git
+cd plugins
+git remote add upstream https://github.com/fleetifydev/plugins.git
 git switch -c feat/my-plugin
 ```
 
@@ -140,7 +140,7 @@ To try your plugin end to end:
 2. Fleet reads a marketplace from its **default branch**. Push your branch to
    your fork and temporarily make it the fork's default branch
    (**Settings → General → Default branch**).
-3. In Fleet, open **Sources → + Add Marketplace**, paste your fork's URL, and
+3. In Fleet, open **Plugins → Sources → Add source**, paste your fork's URL, and
    install your plugin.
 4. Check that the MCP server starts and its tools work, or that the skill or
    template shows up for your agents.
@@ -209,7 +209,7 @@ git commit
 - Everyone taking part is expected to follow the
   [Code of Conduct](CODE_OF_CONDUCT.md).
 - **Questions about the catalog or a plugin:** open an
-  [issue](https://github.com/fleetifydev/marketplace/issues/new/choose).
+  [issue](https://github.com/fleetifydev/plugins/issues/new/choose).
 - **Questions about the Fleet app itself:** use <https://fleetify.dev/contact>.
 - **Security problems:** please follow [SECURITY.md](SECURITY.md) and never open
   a public issue.
