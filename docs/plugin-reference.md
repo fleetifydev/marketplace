@@ -224,7 +224,8 @@ which Fleet does from **0.5.0** on. A plugin that uses either must set
 The build marks a plugin as a connector (`"connector": true` in both
 catalogs) when one of its servers is a vendor's remote `http` server, which
 the user signs in to with Connect. Fleet lists connectors in their own
-section; nothing in the plugin sets it.
+section (Connectors), except the ones built into Fleet, such as GitHub,
+which it lists under Built-in; nothing in the plugin sets it.
 
 Commit both; CI checks that both are in sync.
 - **Placeholders:**

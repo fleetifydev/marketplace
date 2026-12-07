@@ -2,8 +2,8 @@
 
 Manage Neon serverless Postgres — projects, branches, and SQL over Neon's hosted remote MCP.
 
-Connects to Neon's official remote MCP at `https://mcp.neon.tech/mcp`. Auth is handled in the browser via OAuth on first use — no API key to paste.
+Connects to Neon's official remote MCP at `https://mcp.neon.tech/mcp`. You sign in in the browser with OAuth when you choose **Connect** on the plugin's page — no API key to paste.
 
 ## Install
 
-In Fleet, open **Plugins** and click **Get** on the Neon card.
+In Fleet, open **Plugins**, click **Get** on the Neon card (under Connectors), then **Connect**.
