@@ -1,12 +1,12 @@
 {
   "mcpServers": {
     "google-drive": {
-      "type": "stdio",
-      "command": "npx",
-      "args": [
-        "-y",
-        "@modelcontextprotocol/server-gdrive"
-      ]
+      "type": "http",
+      "url": "https://drivemcp.googleapis.com/mcp/v1",
+      "auth": {
+        "provider": "google"
+      },
+      "description": "Google Drive, through your Google connection"
     }
   }
 }

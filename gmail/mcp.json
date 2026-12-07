@@ -1,12 +1,12 @@
 {
   "mcpServers": {
     "gmail": {
-      "type": "stdio",
-      "command": "npx",
-      "args": [
-        "-y",
-        "@gongrzhe/server-gmail-autoauth-mcp"
-      ]
+      "type": "http",
+      "url": "https://gmailmcp.googleapis.com/mcp/v1",
+      "auth": {
+        "provider": "google"
+      },
+      "description": "Gmail, through your Google connection"
     }
   }
 }

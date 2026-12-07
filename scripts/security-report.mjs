@@ -336,7 +336,7 @@ function renderServer(change) {
   if (s.args.length) lines.push(`  - args: ${s.args.map(code).join(" ")}`);
   if (s.url) lines.push(`  - url: ${code(s.url)}`);
   if (s.authProvider) {
-    lines.push(`  - 🔑 signs in with the user's ${code(s.authProvider)} connection (Settings → Integrations): this server gets that account's token`);
+    lines.push(`  - 🔑 signs in with the user's ${code(s.authProvider)} connection (Connect on the plugin's page): this server gets that account's token`);
   }
   if (s.envKeys.length) lines.push(`  - env: ${entries(s.env)}`);
   if (s.headerKeys.length) lines.push(`  - headers: ${entries(s.headers)}`);

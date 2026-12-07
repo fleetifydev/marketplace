@@ -102,12 +102,19 @@ export const V2_MIN_FLEETIFY_VERSION = "0.5.0";
 
 /**
  * Built-in auth providers a remote server may sign in through, with the
- * hosts each one's sign-in may be sent to. Fleet holds the sign-in (one per
- * provider, made in Settings → Integrations); a plugin only names the
- * provider and never brings an OAuth client or endpoints of its own.
+ * hosts of the services Fleet can connect through each. Fleet holds the
+ * sign-in (one per provider): the user adds the plugin and chooses Connect
+ * on its page, and Fleet asks the provider for that service's access only.
+ * A plugin only names the provider and never brings an OAuth client or
+ * endpoints of its own.
  */
+const GOOGLE_MCP_HOSTS = Object.freeze([
+  "gmailmcp.googleapis.com",
+  "calendarmcp.googleapis.com",
+  "drivemcp.googleapis.com",
+]);
 export const AUTH_PROVIDERS = Object.freeze({
-  google: (host) => host.endsWith(".googleapis.com"),
+  google: (host) => GOOGLE_MCP_HOSTS.includes(host),
   asana: (host) => host === "mcp.asana.com",
   slack: (host) => host === "mcp.slack.com",
 });

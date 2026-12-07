@@ -1,8 +1,8 @@
 {
   "name": "google-calendar",
   "display_name": "Google Calendar",
-  "version": "0.1.3",
-  "description": "Read events, create + update Calendar entries across your Google calendars.",
+  "version": "1.0.0",
+  "description": "See your calendars, find free time and manage events, through Google's official Calendar MCP server.",
   "author": {
     "name": "Fleetify",
     "url": "https://github.com/fleetifydev"
@@ -23,6 +23,7 @@
   ],
   "icon": "https://api.iconify.design/logos/google-calendar.svg",
   "requires_secrets": [],
+  "min_fleetify_version": "0.5.0",
   "declares": {
     "mcp_servers": 1,
     "templates": 0,
