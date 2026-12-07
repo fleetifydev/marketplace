@@ -3,6 +3,13 @@
 All notable changes to this plugin are documented in this file.
 Format: [Keep a Changelog](https://keepachangelog.com/). Versioning: [SemVer](https://semver.org/).
 
+## [1.0.0] - 2026-12-07
+
+### Changed
+- Connects to Google's official Drive MCP server (`https://drivemcp.googleapis.com/mcp/v1`) with your Google account, instead of a community package run with npx that needed your own Google Cloud OAuth client. Add the plugin, then choose **Connect** on its page; nothing runs on your machine.
+- No longer read-only: besides reading your Drive files, it can create files, edit the ones it created, and move eligible files to Trash (Google's `drive.file` access). Google shows this when you connect.
+- Needs Fleet 0.5.0 or later.
+
 ## [0.1.3] - 2026-11-26
 
 ### Fixed

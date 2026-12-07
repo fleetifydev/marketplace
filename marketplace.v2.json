@@ -10,8 +10,8 @@
       "manifest": {
         "name": "asana",
         "display_name": "Asana",
-        "version": "0.1.3",
-        "description": "Browse projects, tasks, and teams. Update task status from chat.",
+        "version": "1.0.0",
+        "description": "Tasks, projects and goals in Asana, through Asana's official MCP server.",
         "author": {
           "name": "Fleetify",
           "url": "https://github.com/fleetifydev"
@@ -31,13 +31,8 @@
           "productivity"
         ],
         "icon": "https://api.iconify.design/logos/asana-icon.svg",
-        "requires_secrets": [
-          {
-            "key": "ASANA_TOKEN",
-            "label": "Asana Personal Access Token",
-            "url": "https://app.asana.com/0/my-apps"
-          }
-        ],
+        "requires_secrets": [],
+        "min_fleetify_version": "0.5.0",
         "declares": {
           "mcp_servers": 1,
           "templates": 0,
@@ -621,8 +616,8 @@
       "manifest": {
         "name": "github",
         "display_name": "GitHub",
-        "version": "0.1.3",
-        "description": "Read issues, PRs, file contents, and search across any GitHub repo the agent has access to.",
+        "version": "1.0.0",
+        "description": "Issues, pull requests, code and repositories, through GitHub's official MCP server.",
         "author": {
           "name": "Fleetify",
           "url": "https://github.com/fleetifydev"
@@ -643,13 +638,8 @@
           "infrastructure"
         ],
         "icon": "https://api.iconify.design/logos/github-icon.svg",
-        "requires_secrets": [
-          {
-            "key": "GITHUB_TOKEN",
-            "label": "GitHub Personal Access Token",
-            "url": "https://github.com/settings/tokens"
-          }
-        ],
+        "requires_secrets": [],
+        "min_fleetify_version": "0.5.0",
         "declares": {
           "mcp_servers": 1,
           "templates": 0,
@@ -715,8 +705,8 @@
       "manifest": {
         "name": "gmail",
         "display_name": "Gmail",
-        "version": "0.1.3",
-        "description": "Read inbox, draft + send messages, manage labels via Gmail's API.",
+        "version": "1.0.0",
+        "description": "Search, read and draft email and manage labels, through Google's official Gmail MCP server.",
         "author": {
           "name": "Fleetify",
           "url": "https://github.com/fleetifydev"
@@ -737,6 +727,7 @@
         ],
         "icon": "https://api.iconify.design/logos/google-gmail.svg",
         "requires_secrets": [],
+        "min_fleetify_version": "0.5.0",
         "declares": {
           "mcp_servers": 1,
           "templates": 0,
@@ -754,8 +745,8 @@
       "manifest": {
         "name": "google-calendar",
         "display_name": "Google Calendar",
-        "version": "0.1.3",
-        "description": "Read events, create + update Calendar entries across your Google calendars.",
+        "version": "1.0.0",
+        "description": "See your calendars, find free time and manage events, through Google's official Calendar MCP server.",
         "author": {
           "name": "Fleetify",
           "url": "https://github.com/fleetifydev"
@@ -776,6 +767,7 @@
         ],
         "icon": "https://api.iconify.design/logos/google-calendar.svg",
         "requires_secrets": [],
+        "min_fleetify_version": "0.5.0",
         "declares": {
           "mcp_servers": 1,
           "templates": 0,
@@ -793,8 +785,8 @@
       "manifest": {
         "name": "google-drive",
         "display_name": "Google Drive",
-        "version": "0.1.3",
-        "description": "List, read, and search Google Drive files. OAuth-based, read-only by default.",
+        "version": "1.0.0",
+        "description": "Search and read your Drive files and work on files it creates, through Google's official Drive MCP server.",
         "author": {
           "name": "Fleetify",
           "url": "https://github.com/fleetifydev"
@@ -815,6 +807,7 @@
         ],
         "icon": "https://api.iconify.design/logos/google-drive.svg",
         "requires_secrets": [],
+        "min_fleetify_version": "0.5.0",
         "declares": {
           "mcp_servers": 1,
           "templates": 0,

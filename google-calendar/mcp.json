@@ -1,12 +1,12 @@
 {
   "mcpServers": {
     "google-calendar": {
-      "type": "stdio",
-      "command": "npx",
-      "args": [
-        "-y",
-        "@cocal/google-calendar-mcp"
-      ]
+      "type": "http",
+      "url": "https://calendarmcp.googleapis.com/mcp/v1",
+      "auth": {
+        "provider": "google"
+      },
+      "description": "Google Calendar, through your Google connection"
     }
   }
 }

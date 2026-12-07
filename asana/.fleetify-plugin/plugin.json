@@ -1,8 +1,8 @@
 {
   "name": "asana",
   "display_name": "Asana",
-  "version": "0.1.3",
-  "description": "Browse projects, tasks, and teams. Update task status from chat.",
+  "version": "1.0.0",
+  "description": "Tasks, projects and goals in Asana, through Asana's official MCP server.",
   "author": {
     "name": "Fleetify",
     "url": "https://github.com/fleetifydev"
@@ -22,13 +22,8 @@
     "productivity"
   ],
   "icon": "https://api.iconify.design/logos/asana-icon.svg",
-  "requires_secrets": [
-    {
-      "key": "ASANA_TOKEN",
-      "label": "Asana Personal Access Token",
-      "url": "https://app.asana.com/0/my-apps"
-    }
-  ],
+  "requires_secrets": [],
+  "min_fleetify_version": "0.5.0",
   "declares": {
     "mcp_servers": 1,
     "templates": 0,
