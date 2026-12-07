@@ -117,6 +117,8 @@ export const AUTH_PROVIDERS = Object.freeze({
   google: (host) => GOOGLE_MCP_HOSTS.includes(host),
   asana: (host) => host === "mcp.asana.com",
   slack: (host) => host === "mcp.slack.com",
+  // The app's own GitHub sign-in (OAuth link or the GitHub CLI).
+  github: (host) => host === "api.githubcopilot.com",
 });
 
 /**

@@ -196,15 +196,16 @@ Rules:
   `headers` are objects of strings.
 - **`auth`** (remote `http` servers only) signs the server in through one of
   Fleet's built-in providers instead of the vendor's own OAuth or a secret:
-  `{ "provider": "google" }`, `"asana"` or `"slack"`. After adding the
+  `{ "provider": "google" }`, `"asana"`, `"slack"` or `"github"` (the
+  GitHub sign-in Fleet uses for pull requests). After adding the
   plugin, the user chooses **Connect** on its page, and Fleet asks the
   provider for that server's service only. Servers on the same provider
   share one sign-in, each adding its own access when connected. The `url`
   must be a service Fleet can connect through that provider: Google's
   Gmail, Calendar or Drive server (`gmailmcp.googleapis.com`,
   `calendarmcp.googleapis.com`, `drivemcp.googleapis.com`),
-  `mcp.asana.com` or `mcp.slack.com`. A plugin never brings an OAuth
-  client, endpoints or an `oauth` block of its own.
+  `mcp.asana.com`, `mcp.slack.com` or `api.githubcopilot.com`. A plugin
+  never brings an OAuth client, endpoints or an `oauth` block of its own.
 - **`description`** is a line about the server, at most 200 characters.
 
 ### Fleet versions and the two catalogs
